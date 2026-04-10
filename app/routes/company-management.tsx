@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import classnames from 'classnames';
+import { Copy, Check, X } from 'lucide-react';
 import style from './company-management.module.css';
 import { CompaniesList } from '~/blocks/company-management/companies-list';
 import { CreateCompanyButton } from '~/blocks/company-management/create-company-button';
@@ -8,6 +9,12 @@ import type { Company } from '~/data/company-store';
 
 type ModalMode = 'create' | 'edit' | 'view';
 
+interface NewCredentials {
+  companyName: string;
+  email: string;
+  password: string;
+}
+
 export default function CompanyManagement() {
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState<ModalMode>('create');
@@ -15,6 +22,8 @@ export default function CompanyManagement() {
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [revision, setRevision] = useState(0);
+  const [newCreds, setNewCreds] = useState<NewCredentials | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const openCreate = useCallback(() => {
     setSelectedCompany(null);
@@ -43,6 +52,19 @@ export default function CompanyManagement() {
     setRevision(r => r + 1);
   }, []);
 
+  const handleCreated = useCallback((email: string, password: string, companyName: string) => {
+    setNewCreds({ email, password, companyName });
+    setCopied(false);
+    setRevision(r => r + 1);
+  }, []);
+
+  const copyCredentials = () => {
+    if (!newCreds) return;
+    navigator.clipboard.writeText(`Email: ${newCreds.email}\nPassword: ${newCreds.password}`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
   return (
     <div className={style.root}>
       <div className={style.pageHeader}>
@@ -52,6 +74,30 @@ export default function CompanyManagement() {
         </div>
         <CreateCompanyButton onClick={openCreate} />
       </div>
+
+      {newCreds && (
+        <div className={style.credsBanner}>
+          <div className={style.credsBannerContent}>
+            <div className={style.credsBannerTitle}>
+              ✅ <strong>{newCreds.companyName}</strong> created — Company Admin credentials:
+            </div>
+            <div className={style.credsRow}>
+              <span className={style.credsItem}><span className={style.credsKey}>Email:</span> {newCreds.email}</span>
+              <span className={style.credsSep}>·</span>
+              <span className={style.credsItem}><span className={style.credsKey}>Password:</span> <code className={style.credsCode}>{newCreds.password}</code></span>
+            </div>
+            <p className={style.credsBannerNote}>Share these credentials with the company admin. They can log in immediately and change their password.</p>
+          </div>
+          <div className={style.credsBannerActions}>
+            <button className={style.copyBtn} onClick={copyCredentials}>
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              {copied ? 'Copied!' : 'Copy'}
+            </button>
+            <button className={style.dismissBtn} onClick={() => setNewCreds(null)}><X size={16} /></button>
+          </div>
+        </div>
+      )}
+
       <div className={style.filterRow}>
         <input
           className={style.search}
@@ -82,6 +128,7 @@ export default function CompanyManagement() {
           mode={modalMode}
           onClose={handleClose}
           onSaved={handleSaved}
+          onCreated={handleCreated}
         />
       )}
     </div>

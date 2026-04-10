@@ -147,10 +147,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return matched;
     }
 
-    // Fallback — treat as company admin (original behaviour)
-    setUser(DEFAULT_ADMIN);
-    writeSession(DEFAULT_ADMIN);
-    return DEFAULT_ADMIN;
+    // No matching account found
+    return null;
   }, []);
 
   const logout = useCallback(() => {

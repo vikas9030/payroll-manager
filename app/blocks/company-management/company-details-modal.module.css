@@ -6,10 +6,12 @@
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .formGroup { display: flex; flex-direction: column; gap: var(--space-1); }
 .label { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-secondary); }
+.emailHint { font-weight: 400; color: var(--color-primary); font-style: italic; }
 .input { width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); background: var(--color-bg-card); color: var(--color-text); outline: none; box-sizing: border-box; }
 .input:focus { border-color: var(--color-primary); }
 .inputError { border-color: var(--color-danger); }
 .sectionTitle { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-top: var(--space-4); grid-column: 1/-1; }
+.createNote { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-4); padding: var(--space-3); background: var(--color-bg-subtle, var(--color-bg)); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
 .actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); }
 .btn { padding: var(--space-2) var(--space-6); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; cursor: pointer; border: 1px solid transparent; }
 .btnPrimary { background: var(--color-primary); color: white; }

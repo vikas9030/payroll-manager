@@ -6,6 +6,7 @@ import style from './company-details-modal.module.css';
 import { upsertCompany } from '~/data/company-store';
 import type { Company } from '~/data/company-store';
 import { getActivePlans } from '~/data/plan-store';
+import { useAuth } from '~/hooks/use-auth';
 
 type FormValues = {
   name: string;
@@ -24,31 +25,48 @@ export interface CompanyDetailsModalProps {
   className?: string;
   onClose: () => void;
   onSaved?: () => void;
+  /** Called after a NEW company is created with the generated admin credentials */
+  onCreated?: (adminEmail: string, adminPassword: string, companyName: string) => void;
   company?: Company | null;
   /** 'view' = read-only, 'edit' = edit existing, 'create' = new */
   mode?: 'view' | 'edit' | 'create';
 }
 
-export function CompanyDetailsModal({ className, onClose, onSaved, company, mode = 'create' }: CompanyDetailsModalProps) {
+function generatePassword(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+}
+
+export function CompanyDetailsModal({
+  className,
+  onClose,
+  onSaved,
+  onCreated,
+  company,
+  mode = 'create',
+}: CompanyDetailsModalProps) {
   const isView = mode === 'view';
   const activePlans = getActivePlans();
+  const { createUser } = useAuth();
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
-    defaultValues: company ? {
-      name: company.name,
-      legalName: company.legalName,
-      email: company.email,
-      phone: company.phone,
-      gst: company.gst,
-      pan: company.pan,
-      city: company.city,
-      state: company.state,
-      plan: company.plan,
-      status: company.status,
-    } : {
-      name: '', legalName: '', email: '', phone: '', gst: '', pan: '',
-      city: '', state: '', plan: activePlans[0]?.name ?? 'Starter', status: 'active',
-    },
+    defaultValues: company
+      ? {
+          name: company.name,
+          legalName: company.legalName,
+          email: company.email,
+          phone: company.phone,
+          gst: company.gst,
+          pan: company.pan,
+          city: company.city,
+          state: company.state,
+          plan: company.plan,
+          status: company.status,
+        }
+      : {
+          name: '', legalName: '', email: '', phone: '', gst: '', pan: '',
+          city: '', state: '', plan: activePlans[0]?.name ?? 'Starter', status: 'active',
+        },
   });
 
   useEffect(() => {
@@ -62,15 +80,39 @@ export function CompanyDetailsModal({ className, onClose, onSaved, company, mode
   }, [company, reset]);
 
   const onSubmit = (data: FormValues) => {
-    upsertCompany({
+    const saved = upsertCompany({
       ...data,
-      ...(company ? { id: company.id, employees: company.employees, monthlyRevenue: company.monthlyRevenue, since: company.since } : {}),
+      ...(company
+        ? { id: company.id, employees: company.employees, monthlyRevenue: company.monthlyRevenue, since: company.since }
+        : {}),
     } as any);
+
+    if (mode === 'create') {
+      const adminPassword = generatePassword();
+      const adminEmail = data.email.toLowerCase();
+      createUser(
+        {
+          id: saved.id,
+          name: data.name + ' Admin',
+          email: adminEmail,
+          role: 'company_admin',
+          company: data.name,
+          avatar: null,
+          assignedDepartmentIds: [],
+        },
+        adminPassword,
+      );
+      onCreated?.(adminEmail, adminPassword, data.name);
+    }
+
     onSaved?.();
     onClose();
   };
 
-  const title = mode === 'create' ? 'Create Company' : mode === 'edit' ? 'Edit Company' : company?.name ?? 'Company Details';
+  const title =
+    mode === 'create' ? 'Create Company'
+    : mode === 'edit' ? 'Edit Company'
+    : company?.name ?? 'Company Details';
 
   return (
     <div className={style.overlay} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
@@ -101,15 +143,24 @@ export function CompanyDetailsModal({ className, onClose, onSaved, company, mode
               <div className={style.sectionTitle}>Company Information</div>
               <div className={style.formGroup}>
                 <label className={style.label}>Company Name *</label>
-                <input className={classnames(style.input, errors.name && style.inputError)} placeholder="TechCorp Solutions" {...register('name', { required: true })} />
+                <input
+                  className={classnames(style.input, errors.name && style.inputError)}
+                  placeholder="TechCorp Solutions"
+                  {...register('name', { required: true })}
+                />
               </div>
               <div className={style.formGroup}>
                 <label className={style.label}>Legal Name</label>
                 <input className={style.input} placeholder="TechCorp Solutions Pvt Ltd" {...register('legalName')} />
               </div>
               <div className={style.formGroup}>
-                <label className={style.label}>Email *</label>
-                <input type="email" className={classnames(style.input, errors.email && style.inputError)} placeholder="info@company.com" {...register('email', { required: true })} />
+                <label className={style.label}>Admin Email *{mode === 'create' && <span className={style.emailHint}> — used as login</span>}</label>
+                <input
+                  type="email"
+                  className={classnames(style.input, errors.email && style.inputError)}
+                  placeholder="admin@company.com"
+                  {...register('email', { required: true })}
+                />
               </div>
               <div className={style.formGroup}>
                 <label className={style.label}>Phone</label>
@@ -150,6 +201,14 @@ export function CompanyDetailsModal({ className, onClose, onSaved, company, mode
                 </select>
               </div>
             </div>
+
+            {mode === 'create' && (
+              <p className={style.createNote}>
+                A Company Admin account will be auto-created using the email above.
+                A temporary password will be shown after creation.
+              </p>
+            )}
+
             <div className={style.actions}>
               <button type="button" className={classnames(style.btn, style.btnOutline)} onClick={onClose}>Cancel</button>
               <button type="submit" className={classnames(style.btn, style.btnPrimary)}>

@@ -11,12 +11,6 @@ export default function Login() {
         <div className={style.formBox}>
           <LoginForm />
           <SignupLink />
-          <div className={style.hint}>
-            <strong>Demo Credentials:</strong><br />
-            Company Admin: admin@techcorp.in / any password<br />
-            Super Admin: super@paymaster.in / any password<br />
-            Employee: employee@techcorp.in / any password
-          </div>
         </div>
       </div>
     </div>
