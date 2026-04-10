@@ -65,7 +65,7 @@ export function MainNavigationHeader({ className }: MainNavigationHeaderProps) {
 
   useEffect(() => {
     if (isMobile) setSidebarOpen(false);
-  }, [location.pathname, isMobile]);
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
