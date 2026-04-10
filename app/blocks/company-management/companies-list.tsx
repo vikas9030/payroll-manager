@@ -1,46 +1,128 @@
+import { useState, useCallback } from 'react';
+import { Pencil, Eye, Ban, CheckCircle, Trash2 } from 'lucide-react';
 import classnames from 'classnames';
 import style from './companies-list.module.css';
+import { getCompanies, toggleCompanyStatus, deleteCompany, formatPrice } from '~/data/company-store';
+import type { Company } from '~/data/company-store';
 
-const COMPANIES = [
-  { name: 'TechCorp Solutions', legal: 'TechCorp Solutions Pvt Ltd', plan: 'Professional', employees: 142, revenue: '₹9,999', status: 'active', since: 'Jan 2024' },
-  { name: 'Sunrise Retail', legal: 'Sunrise Retail Ltd', plan: 'Starter', employees: 22, revenue: '₹4,999', status: 'active', since: 'Mar 2024' },
-  { name: 'BuildCo Infra', legal: 'BuildCo Infrastructure Pvt Ltd', plan: 'Enterprise', employees: 387, revenue: '₹24,999', status: 'active', since: 'Jun 2023' },
-  { name: 'QuickMart Foods', legal: 'QuickMart Foods LLP', plan: 'Starter', employees: 18, revenue: '₹0', status: 'trial', since: 'Jun 2025' },
-  { name: 'DevStream Labs', legal: 'DevStream Labs Pvt Ltd', plan: 'Professional', employees: 67, revenue: '₹9,999', status: 'active', since: 'Oct 2024' },
-  { name: 'Sharma & Co.', legal: 'Sharma & Co. LLP', plan: 'Starter', employees: 0, revenue: '₹0', status: 'inactive', since: 'Apr 2025' },
-];
+interface CompaniesListProps {
+  className?: string;
+  onEdit?: (company: Company) => void;
+  onView?: (company: Company) => void;
+  revision?: number;
+  filter?: string;
+  search?: string;
+}
 
-export function CompaniesList({ className }: { className?: string }) {
+const PAGE_SIZE = 10;
+
+export function CompaniesList({ className, onEdit, onView, revision, filter, search }: CompaniesListProps) {
+  const [localRev, setLocalRev] = useState(0);
+  const [page, setPage] = useState(1);
+
+  void revision;
+  void localRev;
+
+  const all = getCompanies();
+  const filtered = all.filter(c => {
+    const matchFilter = !filter || filter === 'all' || c.status === filter;
+    const matchSearch = !search || c.name.toLowerCase().includes(search.toLowerCase()) || c.email.toLowerCase().includes(search.toLowerCase());
+    return matchFilter && matchSearch;
+  });
+
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const slice = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  const handleToggle = useCallback((id: number) => {
+    toggleCompanyStatus(id);
+    setLocalRev(r => r + 1);
+  }, []);
+
+  const handleDelete = useCallback((id: number) => {
+    if (!confirm('Remove this company? This cannot be undone.')) return;
+    deleteCompany(id);
+    setLocalRev(r => r + 1);
+  }, []);
+
   return (
     <div className={classnames(style.root, className)}>
       <div className={style.tableWrap}>
         <table className={style.table}>
-          <thead><tr><th>Company Name</th><th>Legal Name</th><th>Plan</th><th>Employees</th><th>Revenue</th><th>Member Since</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Legal Name</th>
+              <th>Plan</th>
+              <th>Employees</th>
+              <th>Revenue</th>
+              <th>Member Since</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
           <tbody>
-            {COMPANIES.map(c => (
-              <tr key={c.name}>
-                <td style={{ fontWeight: 600 }}>{c.name}</td>
-                <td>{c.legal}</td>
+            {slice.map(c => (
+              <tr key={c.id}>
+                <td className={style.companyName}>{c.name}</td>
+                <td>{c.legalName}</td>
                 <td>{c.plan}</td>
                 <td>{c.employees}</td>
-                <td>{c.revenue}/mo</td>
+                <td>{formatPrice(c.monthlyRevenue)}/mo</td>
                 <td>{c.since}</td>
-                <td><span className={classnames(style.badge, style[c.status as keyof typeof style])}>{c.status}</span></td>
-                <td><div className={style.actionsCell}>
-                  <button className={style.actionBtn}>View</button>
-                  <button className={style.actionBtn}>Edit</button>
-                  <button className={style.actionBtn}>Suspend</button>
-                </div></td>
+                <td>
+                  <span className={classnames(style.badge, style[c.status])}>
+                    {c.status}
+                  </span>
+                </td>
+                <td>
+                  <div className={style.actionsCell}>
+                    <button
+                      className={classnames(style.actionBtn, style.viewBtn)}
+                      onClick={() => onView?.(c)}
+                      title="View"
+                    >
+                      <Eye size={14} /> View
+                    </button>
+                    <button
+                      className={classnames(style.actionBtn, style.editBtn)}
+                      onClick={() => onEdit?.(c)}
+                      title="Edit"
+                    >
+                      <Pencil size={14} /> Edit
+                    </button>
+                    <button
+                      className={classnames(style.actionBtn, c.status === 'suspended' ? style.activateBtn : style.suspendBtn)}
+                      onClick={() => handleToggle(c.id)}
+                      title={c.status === 'suspended' ? 'Activate' : 'Suspend'}
+                    >
+                      {c.status === 'suspended' ? <CheckCircle size={14} /> : <Ban size={14} />}
+                      {c.status === 'suspended' ? 'Activate' : 'Suspend'}
+                    </button>
+                    <button
+                      className={classnames(style.actionBtn, style.deleteBtn)}
+                      onClick={() => handleDelete(c.id)}
+                      title="Delete"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </td>
               </tr>
             ))}
+            {slice.length === 0 && (
+              <tr><td colSpan={8} className={style.empty}>No companies match the current filter.</td></tr>
+            )}
           </tbody>
         </table>
       </div>
       <div className={style.pagination}>
-        <span>Showing 6 of 48 companies</span>
-        <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-          <button className={style.pageBtn}>‹ Prev</button>
-          <button className={style.pageBtn}>Next ›</button>
+        <span>Showing {slice.length} of {total} companies</span>
+        <div className={style.pageButtons}>
+          <button className={style.pageBtn} disabled={safePage <= 1} onClick={() => setPage(p => p - 1)}>&#8249; Prev</button>
+          <span className={style.pageInfo}>{safePage} / {totalPages}</span>
+          <button className={style.pageBtn} disabled={safePage >= totalPages} onClick={() => setPage(p => p + 1)}>Next &#8250;</button>
         </div>
       </div>
     </div>
