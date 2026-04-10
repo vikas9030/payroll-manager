@@ -23,15 +23,21 @@
 }
 
 .brand {
-  font-weight: 700;
-  color: var(--color-text-secondary);
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
 }
 
 .version {
   padding: 2px var(--space-2);
-  background: var(--color-bg-muted);
+  background: var(--color-primary-light);
   border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 .envBadge {
@@ -42,7 +48,8 @@
   background: var(--color-warning-light);
   color: var(--color-warning);
   border-radius: var(--radius-full);
-  font-weight: 600;
+  font-weight: 700;
+  border: 1px solid rgba(217, 119, 6, 0.18);
 }
 
 .links {
@@ -54,7 +61,8 @@
 .link {
   color: var(--color-text-muted);
   text-decoration: none;
-  transition: color 0.1s;
+  transition: color 0.15s;
+  font-weight: 500;
 }
 
 .link:hover {

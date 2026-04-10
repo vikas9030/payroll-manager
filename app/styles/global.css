@@ -16,6 +16,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   font-size: var(--text-base);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 /* Layout wrapper used in app root */
@@ -45,13 +46,18 @@ body {
   }
 }
 
-/* Card base styles */
+/* Card base styles — elevated with subtle gradient */
 .card {
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
 }
 
 /* Button base */
@@ -64,46 +70,57 @@ body {
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
   border: 1px solid transparent;
   white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .btnPrimary {
-  background: var(--color-primary);
+  background: var(--gradient-primary);
   color: var(--color-text-inverse);
-  border-color: var(--color-primary);
+  border-color: transparent;
+  box-shadow: var(--shadow-primary);
 }
 
 .btnPrimary:hover {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.38);
+  transform: translateY(-1px);
 }
 
 .btnSecondary {
   background: transparent;
   color: var(--color-primary);
-  border-color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
 }
 
 .btnSecondary:hover {
   background: var(--color-primary-light);
+  transform: translateY(-1px);
 }
 
 .btnDanger {
-  background: var(--color-danger);
+  background: var(--gradient-danger);
   color: #fff;
-  border-color: var(--color-danger);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+}
+
+.btnDanger:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .btnGhost {
   background: var(--color-bg-hover);
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   border-color: var(--color-border);
 }
 
 .btnGhost:hover {
   background: var(--color-border);
+  color: var(--color-text);
 }
 
 .btnSm {
@@ -127,28 +144,29 @@ body {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-text-secondary);
+  letter-spacing: -0.01em;
 }
 
 .formInput {
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-card);
   color: var(--color-text);
   font-size: var(--text-sm);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   outline: none;
   width: 100%;
 }
 
 .formInput:focus {
   border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
 .formSelect {
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-card);
   color: var(--color-text);
@@ -160,7 +178,7 @@ body {
 
 .formSelect:focus {
   border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
 .formError {
@@ -178,11 +196,15 @@ body {
 .table th {
   text-align: left;
   padding: var(--space-3) var(--space-4);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text-secondary);
-  background: var(--color-bg-muted);
-  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(180deg, var(--color-bg-muted) 0%, var(--color-bg-surface) 100%);
+  border-bottom: 2px solid var(--color-border);
   white-space: nowrap;
+  letter-spacing: -0.01em;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .table td {
@@ -192,58 +214,67 @@ body {
 }
 
 .table tr:hover td {
-  background: var(--color-bg-hover);
+  background: var(--color-bg-surface);
 }
 
 .table tr:last-child td {
   border-bottom: none;
 }
 
-/* Status badges */
+/* Status badges — pill style with stronger contrast */
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px var(--space-2);
+  gap: 4px;
+  padding: 3px var(--space-3);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .badgeSuccess {
   background: var(--color-success-light);
   color: var(--color-success);
+  border: 1px solid rgba(5, 150, 105, 0.18);
 }
 
 .badgeWarning {
   background: var(--color-warning-light);
   color: var(--color-warning);
+  border: 1px solid rgba(217, 119, 6, 0.18);
 }
 
 .badgeDanger {
   background: var(--color-danger-light);
   color: var(--color-danger);
+  border: 1px solid rgba(220, 38, 38, 0.18);
 }
 
 .badgeInfo {
   background: var(--color-info-light);
   color: var(--color-info);
+  border: 1px solid rgba(2, 132, 199, 0.18);
 }
 
 .badgeMuted {
   background: var(--color-bg-muted);
   color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
 }
 
 .badgePrimary {
   background: var(--color-primary-light);
   color: var(--color-primary);
+  border: 1px solid rgba(79, 70, 229, 0.18);
 }
 
 /* Page title */
 .pageTitle {
   font-size: var(--text-2xl);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-text);
+  letter-spacing: -0.03em;
 }
 
 .pageSubtitle {
@@ -303,6 +334,7 @@ body {
 .emptyStateIcon {
   margin: 0 auto var(--space-4);
   color: var(--color-text-muted);
+  opacity: 0.5;
 }
 
 /* Divider */
@@ -312,10 +344,10 @@ body {
   margin: var(--space-6) 0;
 }
 
-/* Scrollbar */
+/* Scrollbar — thin royal style */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -323,6 +355,11 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
   border-radius: var(--radius-full);
+  opacity: 0.4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.7;
 }

@@ -12,8 +12,7 @@ const KPI_DATA = [
     value: '142',
     sub: '8 on notice period',
     icon: Users,
-    iconBg: 'var(--color-primary-light)',
-    iconColor: 'var(--color-primary)',
+    iconGradient: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
     change: '+5',
     up: true,
   },
@@ -22,8 +21,7 @@ const KPI_DATA = [
     value: '136',
     sub: '6 absent today',
     icon: Clock,
-    iconBg: 'var(--color-success-light)',
-    iconColor: 'var(--color-success)',
+    iconGradient: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
     change: '95.8%',
     up: true,
   },
@@ -32,18 +30,16 @@ const KPI_DATA = [
     value: '12',
     sub: 'Awaiting approval',
     icon: CalendarDays,
-    iconBg: 'var(--color-warning-light)',
-    iconColor: 'var(--color-warning)',
+    iconGradient: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)',
     change: '+3',
     up: false,
   },
   {
     label: 'Monthly Payroll',
     value: '₹24.6L',
-    sub: 'June 2025 - Processed',
+    sub: 'June 2025 · Processed',
     icon: DollarSign,
-    iconBg: 'var(--color-secondary-light)',
-    iconColor: 'var(--color-secondary)',
+    iconGradient: 'linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)',
     change: '+2.1%',
     up: true,
   },
@@ -52,8 +48,7 @@ const KPI_DATA = [
     value: '3',
     sub: '₹14,999 due',
     icon: CreditCard,
-    iconBg: 'var(--color-danger-light)',
-    iconColor: 'var(--color-danger)',
+    iconGradient: 'linear-gradient(135deg, #dc2626 0%, #f87171 100%)',
     change: 'Overdue',
     up: false,
   },
@@ -62,8 +57,7 @@ const KPI_DATA = [
     value: 'Pro Plan',
     sub: 'Renews Jul 15, 2025',
     icon: CheckCircle2,
-    iconBg: 'var(--color-success-light)',
-    iconColor: 'var(--color-success)',
+    iconGradient: 'linear-gradient(135deg, #059669 0%, #34d399 100%)',
     change: 'Active',
     up: true,
   },
@@ -72,8 +66,7 @@ const KPI_DATA = [
     value: '₹1.47Cr',
     sub: 'Jan – Jun 2025',
     icon: TrendingUp,
-    iconBg: 'var(--color-info-light)',
-    iconColor: 'var(--color-info)',
+    iconGradient: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
     change: '+12%',
     up: true,
   },
@@ -82,8 +75,7 @@ const KPI_DATA = [
     value: '2',
     sub: 'Needs attention',
     icon: AlertCircle,
-    iconBg: 'var(--color-danger-light)',
-    iconColor: 'var(--color-danger)',
+    iconGradient: 'linear-gradient(135deg, #dc2626 0%, #fb923c 100%)',
     change: '-1',
     up: true,
   },
@@ -98,8 +90,8 @@ export function KeyPerformanceIndicators({ className }: KeyPerformanceIndicators
           return (
             <div key={kpi.label} className={style.card}>
               <div className={style.cardHeader}>
-                <div className={style.iconWrap} style={{ background: kpi.iconBg }}>
-                  <Icon size={20} color={kpi.iconColor} />
+                <div className={style.iconWrap} style={{ background: kpi.iconGradient, boxShadow: '0 4px 14px rgba(79,70,229,0.25)' }}>
+                  <Icon size={20} color="white" strokeWidth={2.5} />
                 </div>
                 <span className={classnames(style.change, kpi.up ? style.changeUp : style.changeDown)}>
                   {kpi.up ? <TrendingUp size={10} /> : <TrendingDown size={10} />}
