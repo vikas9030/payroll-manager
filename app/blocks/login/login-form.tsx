@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Zap } from 'lucide-react';
 import classnames from 'classnames';
 import style from './login-form.module.css';
 import { useAuth } from '~/hooks/use-auth';
@@ -18,6 +18,14 @@ function getDashboardPath(email: string): string {
   return '/company/dashboard';
 }
 
+const DEMO_CREDENTIALS = [
+  { label: 'Super Admin', email: 'super@paymaster.in', role: 'Platform owner' },
+  { label: 'Company Admin', email: 'admin@techcorp.in', role: 'TechCorp admin' },
+  { label: 'HR Manager', email: 'hr@techcorp.in', role: 'HR panel' },
+  { label: 'Accountant', email: 'accountant@techcorp.in', role: 'Finance panel' },
+  { label: 'Employee', email: 'employee@techcorp.in', role: 'Self-service' },
+];
+
 export function LoginForm({ className }: LoginFormProps) {
   const [showPw, setShowPw] = useState(false);
   const [email, setEmail] = useState('');
@@ -27,6 +35,12 @@ export function LoginForm({ className }: LoginFormProps) {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { login } = useAuth();
+
+  const fillDemo = (demoEmail: string) => {
+    setEmail(demoEmail);
+    setPassword('demo1234');
+    setError('');
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,6 +56,25 @@ export function LoginForm({ className }: LoginFormProps) {
 
   return (
     <form className={classnames(style.root, className)} onSubmit={handleSubmit}>
+      <div className={style.demoPanel}>
+        <div className={style.demoPanelHeader}>
+          <Zap size={13} />
+          <span>Demo logins — click to fill</span>
+        </div>
+        <div className={style.demoGrid}>
+          {DEMO_CREDENTIALS.map(d => (
+            <button
+              key={d.email}
+              type="button"
+              className={classnames(style.demoBtn, email === d.email && style.demoBtnActive)}
+              onClick={() => fillDemo(d.email)}
+            >
+              <span className={style.demoBtnLabel}>{d.label}</span>
+              <span className={style.demoBtnRole}>{d.role}</span>
+            </button>
+          ))}
+        </div>
+      </div>
       <div>
         <h1 className={style.title}>Sign in to PayMaster</h1>
         <p className={style.subtitle}>Enter your credentials to access your workspace</p>
