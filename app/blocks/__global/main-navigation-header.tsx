@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { Menu, Bell, Settings, LogOut, User, ChevronDown, Zap, Building2, LayoutDashboard, Users, Briefcase, Clock, CalendarDays, Layers, Calculator, FileText, Banknote, CreditCard, Receipt, DollarSign, Contact, BarChart3, Shield, UserCog, Package } from 'lucide-react';
 import classnames from 'classnames';
 import style from './main-navigation-header.module.css';
-import { CURRENT_USER, NAV_ITEMS, SUPER_ADMIN_NAV, EMPLOYEE_NAV } from '~/data/mock-data';
+import { NAV_ITEMS, SUPER_ADMIN_NAV, EMPLOYEE_NAV } from '~/data/mock-data';
+import { useCurrentUser, useAuth } from '~/hooks/use-auth';
+import type { UserRole } from '~/data/mock-data';
 
 const ICON_MAP: Record<string, React.ElementType> = {
   LayoutDashboard, Users, Building2, Briefcase, Clock, CalendarDays, Layers, Calculator, FileText, Banknote,
@@ -14,7 +16,7 @@ export interface MainNavigationHeaderProps {
   className?: string;
 }
 
-function getNavForRole(role: string) {
+function getNavForRole(role: UserRole) {
   if (role === 'super_admin') return SUPER_ADMIN_NAV;
   if (role === 'employee') return EMPLOYEE_NAV;
   return NAV_ITEMS;
@@ -28,13 +30,26 @@ function formatRole(role: string) {
   return role.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 
+function getSettingsPath(role: UserRole): string {
+  if (role === 'super_admin') return '/super-admin/dashboard';
+  if (role === 'employee') return '/employee/settings';
+  return '/company/settings';
+}
+
+function getNotificationsPath(role: UserRole): string {
+  if (role === 'employee') return '/employee/notices';
+  return '/company/notifications';
+}
+
 export function MainNavigationHeader({ className }: MainNavigationHeaderProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
-  const user = CURRENT_USER;
+  const navigate = useNavigate();
+  const user = useCurrentUser();
+  const { logout } = useAuth();
   const navItems = getNavForRole(user.role);
 
   useEffect(() => {
@@ -64,6 +79,15 @@ export function MainNavigationHeader({ className }: MainNavigationHeaderProps) {
 
   const isLoginPage = ['/login', '/signup', '/forgot-password'].some(p => location.pathname.startsWith(p));
 
+  const handleSignOut = () => {
+    setDropdownOpen(false);
+    logout();
+    navigate('/login');
+  };
+
+  const settingsPath = getSettingsPath(user.role);
+  const notificationsPath = getNotificationsPath(user.role);
+
   return (
     <>
       <nav className={classnames(style.root, className)}>
@@ -85,11 +109,11 @@ export function MainNavigationHeader({ className }: MainNavigationHeaderProps) {
         <div className={style.spacer} />
         {!isLoginPage && (
           <div className={style.headerActions}>
-            <Link to="/company/notifications" className={style.iconBtn} aria-label="Notifications">
+            <Link to={notificationsPath} className={style.iconBtn} aria-label="Notifications">
               <Bell size={18} />
               <span className={style.notificationBadge} />
             </Link>
-            <Link to="/company/settings" className={style.iconBtn} aria-label="Settings">
+            <Link to={settingsPath} className={style.iconBtn} aria-label="Settings">
               <Settings size={18} />
             </Link>
             <div className={style.dropdownWrapper} ref={dropdownRef}>
@@ -110,13 +134,13 @@ export function MainNavigationHeader({ className }: MainNavigationHeaderProps) {
                   <Link to="/profile" className={style.dropdownItem} onClick={() => setDropdownOpen(false)}>
                     <User size={15} /> My Profile
                   </Link>
-                  <Link to="/company/settings" className={style.dropdownItem} onClick={() => setDropdownOpen(false)}>
+                  <Link to={settingsPath} className={style.dropdownItem} onClick={() => setDropdownOpen(false)}>
                     <Settings size={15} /> Settings
                   </Link>
                   <hr className={style.dropdownDivider} />
-                  <Link to="/login" className={classnames(style.dropdownItem, style.dropdownItemDanger)} onClick={() => setDropdownOpen(false)}>
+                  <button className={classnames(style.dropdownItem, style.dropdownItemDanger)} onClick={handleSignOut}>
                     <LogOut size={15} /> Sign Out
-                  </Link>
+                  </button>
                 </div>
               )}
             </div>

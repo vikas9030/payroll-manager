@@ -12,6 +12,7 @@ import { MainNavigationHeader } from "./blocks/__global/main-navigation-header";
 import { BreadcrumbNavigation } from "./blocks/__global/breadcrumb-navigation";
 import { FooterInformation } from "./blocks/__global/footer-information";
 import { useLocation } from "react-router";
+import { AuthProvider } from "~/hooks/use-auth";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: favicon, type: "image/svg+xml" },
@@ -35,9 +36,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <MainNavigationHeader />
-        <BreadcrumbNavigation />
-        <AppContent>{children}</AppContent>
+        <AuthProvider>
+          <MainNavigationHeader />
+          <BreadcrumbNavigation />
+          <AppContent>{children}</AppContent>
+        </AuthProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

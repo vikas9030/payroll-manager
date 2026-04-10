@@ -3,9 +3,17 @@ import { useNavigate, Link } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import classnames from 'classnames';
 import style from './login-form.module.css';
+import { useAuth } from '~/hooks/use-auth';
 
 export interface LoginFormProps {
   className?: string;
+}
+
+function getDashboardPath(email: string): string {
+  const e = email.toLowerCase();
+  if (e === 'super@paymaster.in') return '/super-admin/dashboard';
+  if (e === 'employee@techcorp.in') return '/employee/dashboard';
+  return '/company/dashboard';
 }
 
 export function LoginForm({ className }: LoginFormProps) {
@@ -16,6 +24,7 @@ export function LoginForm({ className }: LoginFormProps) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,9 +33,8 @@ export function LoginForm({ className }: LoginFormProps) {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      if (email === 'super@paymaster.in') navigate('/super-admin/dashboard');
-      else if (email === 'employee@techcorp.in') navigate('/employee/dashboard');
-      else navigate('/company/dashboard');
+      login(email);
+      navigate(getDashboardPath(email));
     }, 800);
   };
 
