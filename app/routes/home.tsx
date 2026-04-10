@@ -1,16 +1,20 @@
-import type { Route } from "./+types/home";
-import styles from "./home.module.css";
-
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Empty Template" },
-    {
-      name: "description",
-      content: "A welcoming empty template ready for content generation",
-    },
-  ];
-}
+import style from './home.module.css';
+import { DashboardHeroSection } from '~/blocks/home/dashboard-hero-section';
+import { KeyPerformanceIndicators } from '~/blocks/home/key-performance-indicators';
+import { AnalyticsCharts } from '~/blocks/home/analytics-charts';
+import { RecentActivityFeed } from '~/blocks/home/recent-activity-feed';
+import { QuickActionButtons } from '~/blocks/home/quick-action-buttons';
 
 export default function Home() {
-  return <main className={styles.home}>I'm an empty template.</main>;
+  return (
+    <div className={style.root}>
+      <DashboardHeroSection />
+      <KeyPerformanceIndicators />
+      <AnalyticsCharts />
+      <div className={style.bottomGrid}>
+        <RecentActivityFeed />
+        <QuickActionButtons />
+      </div>
+    </div>
+  );
 }

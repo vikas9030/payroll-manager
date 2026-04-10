@@ -1,0 +1,12 @@
+.root { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.title { font-weight: 700; font-size: var(--text-base); padding: var(--space-5); border-bottom: 1px solid var(--color-border); }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.table th { text-align: left; padding: var(--space-3) var(--space-4); background: var(--color-bg-muted); color: var(--color-text-secondary); font-weight: 600; border-bottom: 1px solid var(--color-border); }
+.table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
+.table tr:last-child td { border-bottom: none; }
+.badge { padding: 2px var(--space-2); border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 600; }
+.Present { background: var(--color-success-light); color: var(--color-success); }
+.Absent { background: var(--color-danger-light); color: var(--color-danger); }
+.Leave { background: var(--color-warning-light); color: var(--color-warning); }
+.Weekend { background: var(--color-bg-muted); color: var(--color-text-muted); }

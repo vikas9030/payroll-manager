@@ -1,0 +1,10 @@
+.root { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-5); }
+.icon { width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-success-light); display: flex; align-items: center; justify-content: center; color: var(--color-success); }
+.title { font-size: var(--text-2xl); font-weight: 800; color: var(--color-text); }
+.msg { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.6; }
+.link {
+  display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-6);
+  background: var(--color-primary); color: white; border-radius: var(--radius-md); font-weight: 600;
+  font-size: var(--text-sm); text-decoration: none; transition: background 0.15s;
+}
+.link:hover { background: var(--color-primary-hover); }

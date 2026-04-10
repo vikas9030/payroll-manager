@@ -1,0 +1,4 @@
+.root { max-width: 1000px; }
+.pageHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-4); }
+.title { font-size: var(--text-2xl); font-weight: 800; }
+.subtitle { font-size: var(--text-sm); color: var(--color-text-secondary); margin-top: var(--space-1); }

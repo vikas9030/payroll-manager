@@ -1,0 +1,8 @@
+.root { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); }
+.title { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-4); }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.table th { text-align: left; padding: var(--space-2) var(--space-3); background: var(--color-bg-muted); color: var(--color-text-secondary); font-weight: 600; border-bottom: 1px solid var(--color-border); }
+.table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); }
+.table tr:last-child td { border-bottom: none; }
+.pct { font-weight: 700; color: var(--color-success); }

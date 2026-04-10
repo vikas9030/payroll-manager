@@ -1,7 +1,13 @@
-.home {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+.root {
+  max-width: 1400px;
+}
+
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-6);
+}
+
+@media (max-width: 1100px) {
+  .bottomGrid { grid-template-columns: 1fr; }
 }

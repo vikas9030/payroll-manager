@@ -1,0 +1,67 @@
+.root {
+  background: var(--color-bg-card);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-8);
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.25s ease;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.version {
+  padding: 2px var(--space-2);
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+.envBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.1s;
+}
+
+.link:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .root { margin-left: 0; }
+  .inner { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+}

@@ -1,5 +1,40 @@
 import { type RouteConfig, index, prefix, route } from "@react-router/dev/routes";
 
-const devRoutes = import.meta.env.DEV ? prefix("dev", [route("components", "dev/components.tsx")]) : [];
+const isDev = import.meta.env.MODE === "development";
 
-export default [index("routes/home.tsx"), ...devRoutes] satisfies RouteConfig;
+export default [
+  index("routes/home.tsx"),
+  route("/login", "routes/login.tsx"),
+  route("/signup", "routes/company-signup.tsx"),
+  route("/super-admin/dashboard", "routes/super-admin-dashboard.tsx"),
+  route("/super-admin/companies", "routes/company-management.tsx"),
+  route("/super-admin/plans", "routes/plans-management.tsx"),
+  route("/company/dashboard", "routes/company-admin-dashboard.tsx"),
+  route("/company/employees", "routes/employee-management.tsx"),
+  route("/company/departments", "routes/department-management.tsx"),
+  route("/company/designations", "routes/designation-management.tsx"),
+  route("/company/attendance", "routes/attendance-management.tsx"),
+  route("/company/leaves", "routes/leave-management.tsx"),
+  route("/company/salary-structures", "routes/salary-structure-management.tsx"),
+  route("/company/payroll", "routes/payroll-processing.tsx"),
+  route("/company/payslips", "routes/payslips.tsx"),
+  route("/company/contacts", "routes/contact-management.tsx"),
+  route("/company/billing", "routes/billing-subscriptions.tsx"),
+  route("/company/invoices", "routes/invoices.tsx"),
+  route("/company/payments", "routes/payments-transactions.tsx"),
+  route("/company/payouts", "routes/salary-payout-tracking.tsx"),
+  route("/company/reports", "routes/reports-analytics.tsx"),
+  route("/company/users", "routes/user-management.tsx"),
+  route("/company/settings", "routes/company-settings.tsx"),
+  route("/company/audit-logs", "routes/audit-logs.tsx"),
+  route("/company/notifications", "routes/notifications.tsx"),
+  route("/profile", "routes/user-profile.tsx"),
+  route("/employee/dashboard", "routes/employee-dashboard.tsx"),
+  route("/employee/attendance", "routes/employee-attendance-view.tsx"),
+  route("/employee/leaves", "routes/employee-leaves.tsx"),
+  route("/employee/payslips", "routes/employee-payslips.tsx"),
+  route("/employee/notices", "routes/company-notices.tsx"),
+  route("/employee/settings", "routes/employee-settings.tsx"),
+  route("/forgot-password", "routes/forgot-password.tsx"),
+  route("/reset-password/:token", "routes/reset-password.tsx"),
+] satisfies RouteConfig;

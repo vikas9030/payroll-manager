@@ -1,0 +1,7 @@
+.root { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); }
+.title { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-4); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4); }
+.fieldKey { font-size: var(--text-xs); color: var(--color-text-muted); }
+.fieldVal { font-size: var(--text-sm); font-weight: 600; font-family: var(--family-mono); }
+.closeBtn { padding: var(--space-2) var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; cursor: pointer; background: transparent; color: var(--color-text); }
+@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }

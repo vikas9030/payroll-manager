@@ -1,28 +1,26 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
-
 import type { Route } from "./+types/root";
 import colorSchemeApi from "@dazl/color-scheme/client?url";
 import { ErrorBoundary as ErrorBoundaryRoot } from "~/components/error-boundary/error-boundary";
-
 import "./styles/reset.css";
 import "./styles/global.css";
 import "./styles/theme.css";
 import { useColorScheme } from "@dazl/color-scheme/react";
 import favicon from "/favicon.svg";
+import styles from "./root.module.css";
+import { MainNavigationHeader } from "./blocks/__global/main-navigation-header";
+import { BreadcrumbNavigation } from "./blocks/__global/breadcrumb-navigation";
+import { FooterInformation } from "./blocks/__global/footer-information";
+import { useLocation } from "react-router";
 
 export const links: Route.LinksFunction = () => [
-  {
-    rel: "icon",
-    href: favicon,
-    type: "image/svg+xml",
-  },
+  { rel: "icon", href: favicon, type: "image/svg+xml" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
   {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap",
   },
-  /* Placeholder for Google Fonts link */
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -37,11 +35,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <MainNavigationHeader />
+        <BreadcrumbNavigation />
+        <AppContent>{children}</AppContent>
         <ScrollRestoration />
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function AppContent({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const isLoginPage = ['/login', '/signup', '/forgot-password', '/reset-password'].some(p =>
+    location.pathname.startsWith(p)
+  );
+  return (
+    <div className={isLoginPage ? '' : styles.pageWrapper}>
+      <main className={isLoginPage ? '' : styles.mainContent}>
+        {children}
+      </main>
+      {!isLoginPage && <FooterInformation />}
+    </div>
   );
 }
 

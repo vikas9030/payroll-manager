@@ -1,0 +1,23 @@
+.pageWrapper {
+  padding-top: calc(var(--header-height) + 44px);
+  padding-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: padding-left 0.25s ease;
+}
+
+.mainContent {
+  flex: 1;
+  padding: var(--space-8);
+}
+
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding-left: 0;
+  }
+
+  .mainContent {
+    padding: var(--space-4);
+  }
+}

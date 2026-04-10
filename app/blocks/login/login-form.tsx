@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router';
+import { Eye, EyeOff } from 'lucide-react';
+import classnames from 'classnames';
+import style from './login-form.module.css';
+
+export interface LoginFormProps {
+  className?: string;
+}
+
+export function LoginForm({ className }: LoginFormProps) {
+  const [showPw, setShowPw] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (!email || !password) { setError('Please enter email and password.'); return; }
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      if (email === 'super@paymaster.in') navigate('/super-admin/dashboard');
+      else if (email === 'employee@techcorp.in') navigate('/employee/dashboard');
+      else navigate('/company/dashboard');
+    }, 800);
+  };
+
+  return (
+    <form className={classnames(style.root, className)} onSubmit={handleSubmit}>
+      <div>
+        <h1 className={style.title}>Sign in to PayMaster</h1>
+        <p className={style.subtitle}>Enter your credentials to access your workspace</p>
+      </div>
+      {error && <div className={classnames(style.alert, style.alertError)}>{error}</div>}
+      <div className={style.formGroup}>
+        <label className={style.label}>Email address</label>
+        <input
+          type="email"
+          className={style.input}
+          placeholder="you@company.com"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          autoComplete="email"
+        />
+      </div>
+      <div className={style.formGroup}>
+        <label className={style.label}>Password</label>
+        <div className={style.inputWrap}>
+          <input
+            type={showPw ? 'text' : 'password'}
+            className={style.input}
+            placeholder="Enter your password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            style={{ paddingRight: '40px' }}
+            autoComplete="current-password"
+          />
+          <button type="button" className={style.toggleBtn} onClick={() => setShowPw(p => !p)}>
+            {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        </div>
+      </div>
+      <div className={style.row}>
+        <label className={style.checkboxLabel}>
+          <input type="checkbox" className={style.checkbox} checked={remember} onChange={e => setRemember(e.target.checked)} />
+          Remember me
+        </label>
+        <Link to="/forgot-password" className={style.forgotLink}>Forgot password?</Link>
+      </div>
+      <button type="submit" className={style.submitBtn} disabled={loading}>
+        {loading ? 'Signing in...' : 'Sign In'}
+      </button>
+    </form>
+  );
+}

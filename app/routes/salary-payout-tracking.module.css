@@ -1,0 +1,5 @@
+.root { max-width: 1400px; }
+.pageTitle { font-size: var(--text-2xl); font-weight: 800; margin-bottom: var(--space-6); }
+.section { margin-bottom: var(--space-6); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }

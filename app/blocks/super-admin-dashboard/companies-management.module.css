@@ -1,0 +1,19 @@
+.root { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); margin-bottom: var(--space-6); }
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); gap: var(--space-4); flex-wrap: wrap; }
+.title { font-size: var(--text-base); font-weight: 700; color: var(--color-text); }
+.searchRow { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.search { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); background: var(--color-bg-card); color: var(--color-text); outline: none; min-width: 220px; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.table th { text-align: left; padding: var(--space-3) var(--space-4); background: var(--color-bg-muted); color: var(--color-text-secondary); font-weight: 600; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--color-bg-hover); }
+.badge { padding: 2px var(--space-2); border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 600; }
+.active { background: var(--color-success-light); color: var(--color-success); }
+.inactive { background: var(--color-danger-light); color: var(--color-danger); }
+.trial { background: var(--color-warning-light); color: var(--color-warning); }
+.actionsCell { display: flex; gap: var(--space-2); }
+.actionBtn { padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); font-size: var(--text-xs); font-weight: 600; cursor: pointer; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); transition: all 0.1s; }
+.actionBtn:hover { background: var(--color-bg-hover); }
+.addBtn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); background: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }

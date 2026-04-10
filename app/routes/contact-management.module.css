@@ -1,0 +1,5 @@
+.root { max-width: 1400px; }
+.topBar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); flex-wrap: wrap; }
+.section { margin-bottom: var(--space-6); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }

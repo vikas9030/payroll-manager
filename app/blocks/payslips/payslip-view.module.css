@@ -1,0 +1,24 @@
+.root { background: white; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-md); max-width: 800px; margin: 0 auto; }
+.header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6); padding-bottom: var(--space-6); border-bottom: 2px solid var(--color-primary); }
+.company { }
+.companyName { font-size: var(--text-xl); font-weight: 800; color: var(--color-primary); }
+.companyAddr { font-size: var(--text-xs); color: var(--color-text-secondary); margin-top: var(--space-1); }
+.payslipLabel { font-size: var(--text-lg); font-weight: 700; text-align: right; color: var(--color-text); }
+.payslipMonth { font-size: var(--text-sm); color: var(--color-text-secondary); text-align: right; }
+.empInfo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-6); padding: var(--space-4); background: var(--color-bg-muted); border-radius: var(--radius-md); }
+.field { }
+.key { font-size: var(--text-xs); color: var(--color-text-muted); }
+.val { font-size: var(--text-sm); font-weight: 600; }
+.salarySection { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-bottom: var(--space-6); }
+.sectionTitle { font-weight: 700; text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.06em; color: var(--color-text-secondary); margin-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); }
+.row { display: flex; justify-content: space-between; font-size: var(--text-sm); padding: var(--space-1) 0; }
+.totalRow { display: flex; justify-content: space-between; font-size: var(--text-base); font-weight: 700; padding: var(--space-2) 0; border-top: 2px solid var(--color-border); margin-top: var(--space-2); }
+.netBox { background: var(--color-primary); color: white; border-radius: var(--radius-lg); padding: var(--space-5); text-align: center; margin-bottom: var(--space-6); }
+.netLabel { font-size: var(--text-sm); opacity: 0.85; }
+.netAmount { font-size: var(--text-3xl); font-weight: 800; margin-top: var(--space-1); }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-3); }
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-5); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.btnPrimary { background: var(--color-primary); color: white; }
+.btnOutline { border-color: var(--color-border); color: var(--color-text); background: transparent; }
+.closeBtn { border-color: var(--color-border); color: var(--color-text); background: transparent; }
+@media (max-width: 600px) { .salarySection { grid-template-columns: 1fr; } .empInfo { grid-template-columns: 1fr; } }

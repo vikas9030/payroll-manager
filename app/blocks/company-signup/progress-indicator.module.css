@@ -1,0 +1,16 @@
+.root { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: var(--space-8); }
+.step { display: flex; align-items: center; gap: 0; }
+.circle {
+  width: 36px; height: 36px; border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-sm); font-weight: 700; border: 2px solid var(--color-border);
+  background: var(--color-bg-card); color: var(--color-text-muted); transition: all 0.2s;
+  flex-shrink: 0; z-index: 1; position: relative;
+}
+.circleActive { border-color: var(--color-primary); background: var(--color-primary); color: white; }
+.circleDone { border-color: var(--color-success); background: var(--color-success); color: white; }
+.label { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-1); white-space: nowrap; }
+.labelActive { color: var(--color-primary); font-weight: 600; }
+.stepWrap { display: flex; flex-direction: column; align-items: center; }
+.line { width: 80px; height: 2px; background: var(--color-border); margin: 0 -2px; position: relative; top: -10px; }
+.lineDone { background: var(--color-success); }

@@ -1,0 +1,6 @@
+.root { max-width: 1400px; }
+.pageHeader { margin-bottom: var(--space-8); }
+.title { font-size: var(--text-2xl); font-weight: 800; }
+.subtitle { font-size: var(--text-sm); color: var(--color-text-secondary); margin-top: var(--space-1); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }

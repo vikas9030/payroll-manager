@@ -1,0 +1,2 @@
+.root { max-width: 900px; }
+.pageTitle { font-size: var(--text-2xl); font-weight: 800; margin-bottom: var(--space-6); }
