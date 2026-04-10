@@ -1,11 +1,22 @@
+import { useRef } from 'react';
 import { Download, Mail } from 'lucide-react';
 import classnames from 'classnames';
 import style from './payslip-view.module.css';
+import { usePrintPdf } from '~/hooks/use-print-pdf';
 
 export function PayslipView({ className, payslip, onClose }: { className?: string; payslip?: any; onClose?: () => void }) {
   const p = payslip || { name: 'Arjun Sharma', month: 'June 2025', gross: '75,000', deductions: '7,262', net: '67,738' };
+  const payslipRef = useRef<HTMLDivElement>(null);
+  const { printElement } = usePrintPdf();
+
+  function handleDownload() {
+    if (payslipRef.current) {
+      printElement(payslipRef.current, `Payslip - ${p.name} - ${p.month}`);
+    }
+  }
+
   return (
-    <div className={classnames(style.root, className)}>
+    <div className={classnames(style.root, className)} ref={payslipRef}>
       <div className={style.header}>
         <div className={style.company}>
           <div className={style.companyName}>TechCorp Solutions Pvt Ltd</div>
@@ -50,7 +61,7 @@ export function PayslipView({ className, payslip, onClose }: { className?: strin
       <div className={style.actions}>
         {onClose && <button className={classnames(style.btn, style.closeBtn)} onClick={onClose}>Close</button>}
         <button className={classnames(style.btn, style.btnOutline)}><Mail size={14} /> Email</button>
-        <button className={classnames(style.btn, style.btnPrimary)}><Download size={14} /> Download PDF</button>
+        <button className={classnames(style.btn, style.btnPrimary)} onClick={handleDownload}><Download size={14} /> Download PDF</button>
       </div>
     </div>
   );
