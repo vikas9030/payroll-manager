@@ -8,3 +8,8 @@
 .leave { background: var(--color-warning-light); color: var(--color-warning); }
 .weekend { background: var(--color-bg-muted); color: var(--color-text-muted); }
 .empty { }
+@media (max-width: 480px) {
+  .root { padding: var(--space-4); }
+  .days { gap: var(--space-1); }
+  .day { font-size: 10px; padding: var(--space-1); }
+}

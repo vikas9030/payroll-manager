@@ -9,3 +9,4 @@
 .pending { background: var(--color-warning-light); color: var(--color-warning); }
 .approved { background: var(--color-success-light); color: var(--color-success); }
 .rejected { background: var(--color-danger-light); color: var(--color-danger); }
+.table { min-width: 520px; }

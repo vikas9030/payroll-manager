@@ -10,3 +10,4 @@
 .pending { background: var(--color-warning-light); color: var(--color-warning); }
 .failed { background: var(--color-danger-light); color: var(--color-danger); }
 .mono { font-family: var(--family-mono); font-size: var(--text-xs); }
+.table { min-width: 540px; }

@@ -10,3 +10,4 @@
 .Absent { background: var(--color-danger-light); color: var(--color-danger); }
 .Leave { background: var(--color-warning-light); color: var(--color-warning); }
 .Weekend { background: var(--color-bg-muted); color: var(--color-text-muted); }
+.table { min-width: 480px; }

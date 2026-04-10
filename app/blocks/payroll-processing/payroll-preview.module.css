@@ -7,3 +7,4 @@
 .table tr:last-child td { border-bottom: none; }
 .table tr:hover td { background: var(--color-bg-hover); }
 .total { font-weight: 700; color: var(--color-primary); }
+.table { min-width: 600px; }

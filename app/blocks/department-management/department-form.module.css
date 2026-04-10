@@ -29,3 +29,8 @@
 .hrEmail { font-size: var(--text-xs, 0.75rem); color: var(--color-text-muted); }
 .emptyHr { font-size: var(--text-sm); color: var(--color-text-muted); padding: var(--space-4); text-align: center; background: var(--color-bg-subtle, rgba(0,0,0,0.03)); border-radius: var(--radius-md); }
 .savedMsg { font-size: var(--text-sm); font-weight: 600; color: var(--color-success, #276749); margin-top: var(--space-3); }
+@media (max-width: 480px) {
+  .modal { padding: var(--space-5); }
+  .actions { flex-direction: column-reverse; }
+  .btn { width: 100%; text-align: center; }
+}

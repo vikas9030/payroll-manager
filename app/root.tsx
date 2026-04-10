@@ -10,7 +10,6 @@ import favicon from "/favicon.svg";
 import styles from "./root.module.css";
 import { MainNavigationHeader } from "./blocks/__global/main-navigation-header";
 import { BreadcrumbNavigation } from "./blocks/__global/breadcrumb-navigation";
-import { FooterInformation } from "./blocks/__global/footer-information";
 import { useLocation } from "react-router";
 import { AuthProvider } from "~/hooks/use-auth";
 
@@ -58,7 +57,6 @@ function AppContent({ children }: { children: React.ReactNode }) {
       <main className={isLoginPage ? '' : styles.mainContent}>
         {children}
       </main>
-      {!isLoginPage && <FooterInformation />}
     </div>
   );
 }

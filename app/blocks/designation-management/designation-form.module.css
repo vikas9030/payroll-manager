@@ -11,3 +11,8 @@
 .btn { padding: var(--space-2) var(--space-6); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; cursor: pointer; border: 1px solid transparent; }
 .btnPrimary { background: var(--color-primary); color: white; }
 .btnOutline { border-color: var(--color-border); background: transparent; color: var(--color-text); }
+@media (max-width: 480px) {
+  .modal { padding: var(--space-5); }
+  .actions { flex-direction: column-reverse; }
+  .btn { width: 100%; text-align: center; }
+}

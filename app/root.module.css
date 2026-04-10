@@ -4,8 +4,6 @@
   min-height: 100vh;
   width: 100%;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
   transition: padding-left 0.25s ease;
 }
 
@@ -14,8 +12,8 @@
 }
 
 .mainContent {
-  flex: 1;
   padding: var(--space-8);
+  padding-bottom: var(--space-10);
 }
 
 @media (max-width: 768px) {
@@ -25,5 +23,13 @@
 
   .mainContent {
     padding: var(--space-4);
+    padding-bottom: var(--space-8);
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContent {
+    padding: var(--space-3);
+    padding-bottom: var(--space-6);
   }
 }
