@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { X, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import classnames from 'classnames';
 import style from './employee-form.module.css';
-import { useAuth, useCurrentUser } from '~/hooks/use-auth';
+import { useCurrentUser } from '~/hooks/use-auth';
 import type { UserRole } from '~/data/mock-data';
 import { getDepartments } from '~/data/department-store';
 
@@ -22,13 +22,11 @@ function roleDashboard(role: UserRole): string {
 
 export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps) {
   const [tab, setTab] = useState(0);
-  const { createUser } = useAuth();
   const currentUser = useCurrentUser();
 
   const allDepts = getDepartments();
-  const visibleDepts = currentUser.role === 'hr_manager'
-    ? allDepts.filter(d => currentUser.assignedDepartmentIds.includes(d.id))
-    : allDepts;
+  // assignedDepartmentIds migration pending; show all departments
+  const visibleDepts = allDepts;
 
   // Login Access fields
   const [loginEmail, setLoginEmail] = useState(employee?.email ?? '');
@@ -46,18 +44,7 @@ export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps
     if (loginPassword.length < 6) { setPwError('Password must be at least 6 characters.'); return; }
     if (loginPassword !== loginConfirm) { setPwError('Passwords do not match.'); return; }
 
-    createUser(
-      {
-        id: Date.now(),
-        name: employee?.name ?? loginEmail.split('@')[0],
-        email: loginEmail,
-        role: loginRole,
-        company: 'TechCorp Solutions Pvt Ltd',
-        avatar: null,
-        assignedDepartmentIds: [],
-      },
-      loginPassword
-    );
+    // TODO: create user via Supabase edge function
     setSaved(true);
   };
 

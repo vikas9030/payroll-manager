@@ -4,6 +4,7 @@ import { CompaniesManagement } from '~/blocks/super-admin-dashboard/companies-ma
 import { SubscriptionsOverview } from '~/blocks/super-admin-dashboard/subscriptions-overview';
 import { PaymentMonitoring } from '~/blocks/super-admin-dashboard/payment-monitoring';
 import { InvoiceMonitoring } from '~/blocks/super-admin-dashboard/invoice-monitoring';
+import { PlatformSettingsEditor } from '~/blocks/super-admin-dashboard/platform-settings-editor';
 
 export default function SuperAdminDashboard() {
   return (
@@ -12,6 +13,7 @@ export default function SuperAdminDashboard() {
         <h1 className={style.title}>Platform Dashboard</h1>
         <p className={style.subtitle}>Monitor all companies, subscriptions, payments, and platform health.</p>
       </div>
+      <PlatformSettingsEditor />
       <PlatformKpiCards />
       <CompaniesManagement />
       <div className={style.grid2}>

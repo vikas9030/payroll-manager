@@ -4,15 +4,10 @@ import classnames from 'classnames';
 import style from './payslip-branding-tab.module.css';
 import type { PayslipConfig } from '~/data/company-store';
 import { DEFAULT_PAYSLIP_CONFIG, getPayslipConfig, updatePayslipConfig } from '~/data/company-store';
-import { useCurrentUser } from '~/hooks/use-auth';
 
-/** Derive a numeric company ID from the user context.
- *  The demo company (TechCorp) is id=1. */
+/** Returns a stable numeric ID for company config (legacy store, pending Supabase migration) */
 function useCompanyId(): number {
-  const user = useCurrentUser();
-  // Runtime users created by super-admin carry a company id in their id field (> 1000).
-  // Built-in demo admin id=1 → company id 1 (TechCorp).
-  return user.id === 1 ? 1 : user.id;
+  return 1;
 }
 
 const COLOR_PRESETS = [

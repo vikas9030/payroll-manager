@@ -1,12 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { X } from 'lucide-react';
+import { X, Loader } from 'lucide-react';
 import classnames from 'classnames';
 import style from './company-details-modal.module.css';
-import { upsertCompany } from '~/data/company-store';
-import type { Company } from '~/data/company-store';
-import { getActivePlans } from '~/data/plan-store';
-import { useAuth } from '~/hooks/use-auth';
+import { updateCompany } from '~/services/company.service';
+import { createCompanyWithAdmin } from '~/services/super-admin.service';
+import type { DbCompany } from '~/services/company.service';
+import { getActivePlans } from '~/services/plan.service';
+import type { DbPlan } from '~/services/plan.service';
 
 type FormValues = {
   name: string;
@@ -17,102 +18,87 @@ type FormValues = {
   pan: string;
   city: string;
   state: string;
-  plan: string;
-  status: Company['status'];
+  planName: string;
+  status: DbCompany['status'];
+  adminName: string;
+  adminPassword: string;
 };
 
 export interface CompanyDetailsModalProps {
   className?: string;
   onClose: () => void;
   onSaved?: () => void;
-  /** Called after a NEW company is created with the generated admin credentials */
   onCreated?: (adminEmail: string, adminPassword: string, companyName: string) => void;
-  company?: Company | null;
-  /** 'view' = read-only, 'edit' = edit existing, 'create' = new */
+  company?: DbCompany | null;
   mode?: 'view' | 'edit' | 'create';
 }
 
 function generatePassword(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
-  return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#$!';
+  return Array.from({ length: 12 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
 }
 
 export function CompanyDetailsModal({
-  className,
-  onClose,
-  onSaved,
-  onCreated,
-  company,
-  mode = 'create',
+  className, onClose, onSaved, onCreated, company, mode = 'create',
 }: CompanyDetailsModalProps) {
   const isView = mode === 'view';
-  const activePlans = getActivePlans();
-  const { createUser } = useAuth();
+  const [plans, setPlans] = useState<DbPlan[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    getActivePlans().then(setPlans).catch(() => {});
+  }, []);
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
     defaultValues: company
-      ? {
-          name: company.name,
-          legalName: company.legalName,
-          email: company.email,
-          phone: company.phone,
-          gst: company.gst,
-          pan: company.pan,
-          city: company.city,
-          state: company.state,
-          plan: company.plan,
-          status: company.status,
-        }
-      : {
-          name: '', legalName: '', email: '', phone: '', gst: '', pan: '',
-          city: '', state: '', plan: activePlans[0]?.name ?? 'Starter', status: 'active',
-        },
+      ? { name: company.name, legalName: company.legal_name, email: company.email, phone: company.phone, gst: company.gst, pan: company.pan, city: company.city, state: company.state, planName: company.plan_name, status: company.status, adminName: '', adminPassword: '' }
+      : { name: '', legalName: '', email: '', phone: '', gst: '', pan: '', city: '', state: '', planName: 'Starter', status: 'active', adminName: '', adminPassword: generatePassword() },
   });
 
   useEffect(() => {
     if (company) {
-      reset({
-        name: company.name, legalName: company.legalName, email: company.email,
-        phone: company.phone, gst: company.gst, pan: company.pan,
-        city: company.city, state: company.state, plan: company.plan, status: company.status,
-      });
+      reset({ name: company.name, legalName: company.legal_name, email: company.email, phone: company.phone, gst: company.gst, pan: company.pan, city: company.city, state: company.state, planName: company.plan_name, status: company.status, adminName: '', adminPassword: '' });
     }
   }, [company, reset]);
 
-  const onSubmit = (data: FormValues) => {
-    const saved = upsertCompany({
-      ...data,
-      ...(company
-        ? { id: company.id, employees: company.employees, monthlyRevenue: company.monthlyRevenue, since: company.since }
-        : {}),
-    } as any);
-
-    if (mode === 'create') {
-      const adminPassword = generatePassword();
-      const adminEmail = data.email.toLowerCase();
-      createUser(
-        {
-          id: saved.id,
-          name: data.name + ' Admin',
-          email: adminEmail,
-          role: 'company_admin',
-          company: data.name,
-          avatar: null,
-          assignedDepartmentIds: [],
-        },
-        adminPassword,
-      );
-      onCreated?.(adminEmail, adminPassword, data.name);
+  const onSubmit = async (data: FormValues) => {
+    setSaving(true);
+    setError('');
+    try {
+      if (mode === 'create') {
+        const result = await createCompanyWithAdmin({
+          companyName: data.name,
+          legalName: data.legalName,
+          email: data.email,
+          phone: data.phone,
+          gst: data.gst,
+          pan: data.pan,
+          city: data.city,
+          state: data.state,
+          planName: data.planName,
+          status: data.status,
+          adminName: data.adminName || data.name + ' Admin',
+          adminPassword: data.adminPassword,
+        });
+        onCreated?.(result.adminEmail, result.adminPassword, data.name);
+      } else if (mode === 'edit' && company) {
+        await updateCompany(company.id, {
+          name: data.name, legal_name: data.legalName, email: data.email,
+          phone: data.phone, gst: data.gst, pan: data.pan,
+          city: data.city, state: data.state, plan_name: data.planName, status: data.status,
+        });
+      }
+      onSaved?.();
+      onClose();
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'An error occurred');
+    } finally {
+      setSaving(false);
     }
-
-    onSaved?.();
-    onClose();
   };
 
-  const title =
-    mode === 'create' ? 'Create Company'
-    : mode === 'edit' ? 'Edit Company'
-    : company?.name ?? 'Company Details';
+  const title = mode === 'create' ? 'Create Company' : mode === 'edit' ? 'Edit Company' : company?.name ?? 'Company Details';
 
   return (
     <div className={style.overlay} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
@@ -125,17 +111,17 @@ export function CompanyDetailsModal({
         {isView ? (
           <div className={style.viewGrid}>
             <ViewRow label="Company Name" value={company?.name} />
-            <ViewRow label="Legal Name" value={company?.legalName} />
+            <ViewRow label="Legal Name" value={company?.legal_name} />
             <ViewRow label="Email" value={company?.email} />
             <ViewRow label="Phone" value={company?.phone} />
             <ViewRow label="GST" value={company?.gst || '—'} />
             <ViewRow label="PAN" value={company?.pan || '—'} />
             <ViewRow label="City" value={company?.city} />
             <ViewRow label="State" value={company?.state} />
-            <ViewRow label="Plan" value={company?.plan} />
+            <ViewRow label="Plan" value={company?.plan_name} />
             <ViewRow label="Status" value={company?.status} />
             <ViewRow label="Member Since" value={company?.since} />
-            <ViewRow label="Employees" value={String(company?.employees ?? 0)} />
+            <ViewRow label="Employees" value={String(company?.employee_count ?? 0)} />
           </div>
         ) : (
           <form onSubmit={handleSubmit(onSubmit)}>
@@ -143,24 +129,15 @@ export function CompanyDetailsModal({
               <div className={style.sectionTitle}>Company Information</div>
               <div className={style.formGroup}>
                 <label className={style.label}>Company Name *</label>
-                <input
-                  className={classnames(style.input, errors.name && style.inputError)}
-                  placeholder="TechCorp Solutions"
-                  {...register('name', { required: true })}
-                />
+                <input className={classnames(style.input, errors.name && style.inputError)} placeholder="TechCorp Solutions" {...register('name', { required: true })} />
               </div>
               <div className={style.formGroup}>
                 <label className={style.label}>Legal Name</label>
                 <input className={style.input} placeholder="TechCorp Solutions Pvt Ltd" {...register('legalName')} />
               </div>
               <div className={style.formGroup}>
-                <label className={style.label}>Admin Email *{mode === 'create' && <span className={style.emailHint}> — used as login</span>}</label>
-                <input
-                  type="email"
-                  className={classnames(style.input, errors.email && style.inputError)}
-                  placeholder="admin@company.com"
-                  {...register('email', { required: true })}
-                />
+                <label className={style.label}>Admin Email * <span className={style.emailHint}>{mode === 'create' ? '— used as login' : ''}</span></label>
+                <input type="email" className={classnames(style.input, errors.email && style.inputError)} placeholder="admin@company.com" {...register('email', { required: true })} />
               </div>
               <div className={style.formGroup}>
                 <label className={style.label}>Phone</label>
@@ -183,12 +160,27 @@ export function CompanyDetailsModal({
                 <input className={style.input} placeholder="Maharashtra" {...register('state')} />
               </div>
 
+              {mode === 'create' && (
+                <>
+                  <div className={style.sectionTitle}>Admin Account</div>
+                  <div className={style.formGroup}>
+                    <label className={style.label}>Admin Name *</label>
+                    <input className={style.input} placeholder="Company Admin" {...register('adminName')} />
+                  </div>
+                  <div className={style.formGroup}>
+                    <label className={style.label}>Admin Password * <span className={style.emailHint}>— shown once after creation</span></label>
+                    <input className={classnames(style.input, errors.adminPassword && style.inputError)} placeholder="Temporary password" {...register('adminPassword', { required: mode === 'create', minLength: 8 })} />
+                    {errors.adminPassword && <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-danger)' }}>Minimum 8 characters required</span>}
+                  </div>
+                </>
+              )}
+
               <div className={style.sectionTitle}>Subscription</div>
               <div className={style.formGroup}>
                 <label className={style.label}>Plan</label>
-                <select className={style.input} {...register('plan')}>
-                  {activePlans.map(p => <option key={p.id} value={p.name}>{p.name}</option>)}
-                  {activePlans.length === 0 && <option value="Starter">Starter</option>}
+                <select className={style.input} {...register('planName')}>
+                  {plans.map(p => <option key={p.id} value={p.name}>{p.name}</option>)}
+                  {plans.length === 0 && <option value="Starter">Starter</option>}
                 </select>
               </div>
               <div className={style.formGroup}>
@@ -204,15 +196,17 @@ export function CompanyDetailsModal({
 
             {mode === 'create' && (
               <p className={style.createNote}>
-                A Company Admin account will be auto-created using the email above.
-                A temporary password will be shown after creation.
+                A Company Admin auth account will be created with the email and password above. The password is shown once — share it securely.
               </p>
             )}
 
+            {error && <div style={{ padding: 'var(--space-3)', background: 'var(--color-danger-light)', color: 'var(--color-danger)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)', marginTop: 'var(--space-3)' }}>{error}</div>}
+
             <div className={style.actions}>
-              <button type="button" className={classnames(style.btn, style.btnOutline)} onClick={onClose}>Cancel</button>
-              <button type="submit" className={classnames(style.btn, style.btnPrimary)}>
-                {mode === 'create' ? 'Create Company' : 'Save Changes'}
+              <button type="button" className={classnames(style.btn, style.btnOutline)} onClick={onClose} disabled={saving}>Cancel</button>
+              <button type="submit" className={classnames(style.btn, style.btnPrimary)} disabled={saving}>
+                {saving ? <Loader size={14} /> : null}
+                {saving ? 'Saving...' : mode === 'create' ? 'Create Company' : 'Save Changes'}
               </button>
             </div>
           </form>

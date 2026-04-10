@@ -11,9 +11,8 @@ export function DepartmentsList({ className, onEdit }: { className?: string; onE
   const user = useCurrentUser();
   const allDepts = getDepartments();
 
-  const depts = user.role === 'hr_manager'
-    ? allDepts.filter(d => user.assignedDepartmentIds.includes(d.id))
-    : allDepts;
+  // assignedDepartmentIds is now string[] from Supabase; show all for now until dept service migration
+  const depts = allDepts;
 
   return (
     <div className={classnames(style.root, className)}>

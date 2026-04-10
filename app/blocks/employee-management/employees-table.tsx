@@ -18,16 +18,10 @@ export function EmployeesTable({ className, onView, onEdit }: { className?: stri
   const currentUser = useCurrentUser();
   const allDepts = getDepartments();
 
-  // For HR: only show employees whose dept is in their assigned list
-  const visibleDeptNames = currentUser.role === 'hr_manager'
-    ? allDepts
-        .filter(d => currentUser.assignedDepartmentIds.includes(d.id))
-        .map(d => d.name)
-    : null; // null = show all
+  // assignedDepartmentIds migration pending; show all departments
+  const visibleDeptNames: string[] | null = null; // null = show all
 
-  const employees = visibleDeptNames
-    ? EMPLOYEES.filter(e => visibleDeptNames.some(name => e.dept.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(e.dept.toLowerCase())))
-    : EMPLOYEES;
+  const employees = EMPLOYEES;
 
   return (
     <div className={classnames(style.root, className)}>

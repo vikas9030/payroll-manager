@@ -3,31 +3,17 @@ import style from './plans-management.module.css';
 import { PlansList } from '~/blocks/plans-management/plans-list';
 import { CreatePlanButton } from '~/blocks/plans-management/create-plan-button';
 import { PlanForm } from '~/blocks/plans-management/plan-form';
-import type { Plan } from '~/data/plan-store';
+import type { DbPlan } from '~/services/plan.service';
 
 export default function PlansManagement() {
   const [showForm, setShowForm] = useState(false);
-  const [editPlan, setEditPlan] = useState<Plan | null>(null);
+  const [editPlan, setEditPlan] = useState<DbPlan | null>(null);
   const [revision, setRevision] = useState(0);
 
-  const handleEdit = useCallback((plan: Plan) => {
-    setEditPlan(plan);
-    setShowForm(true);
-  }, []);
-
-  const handleCreate = useCallback(() => {
-    setEditPlan(null);
-    setShowForm(true);
-  }, []);
-
-  const handleSaved = useCallback(() => {
-    setRevision(r => r + 1);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setShowForm(false);
-    setEditPlan(null);
-  }, []);
+  const handleEdit = useCallback((plan: DbPlan) => { setEditPlan(plan); setShowForm(true); }, []);
+  const handleCreate = useCallback(() => { setEditPlan(null); setShowForm(true); }, []);
+  const handleSaved = useCallback(() => { setRevision(r => r + 1); }, []);
+  const handleClose = useCallback(() => { setShowForm(false); setEditPlan(null); }, []);
 
   return (
     <div className={style.root}>
@@ -39,13 +25,7 @@ export default function PlansManagement() {
         <CreatePlanButton onClick={handleCreate} />
       </div>
       <PlansList onEdit={handleEdit} revision={revision} />
-      {showForm && (
-        <PlanForm
-          plan={editPlan}
-          onClose={handleClose}
-          onSaved={handleSaved}
-        />
-      )}
+      {showForm && <PlanForm plan={editPlan} onClose={handleClose} onSaved={handleSaved} />}
     </div>
   );
 }

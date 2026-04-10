@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { X, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import classnames from 'classnames';
 import style from './user-form.module.css';
-import { useAuth } from '~/hooks/use-auth';
 import type { UserRole } from '~/data/mock-data';
-import { getDepartments, assignDepartmentsToHr } from '~/data/department-store';
+import { getDepartments } from '~/data/department-store';
 
 function roleDashboard(role: UserRole): string {
   if (role === 'hr_manager') return '/hr/dashboard';
@@ -15,7 +14,6 @@ function roleDashboard(role: UserRole): string {
 }
 
 export function UserForm({ className, onClose, user }: { className?: string; onClose: () => void; user?: any }) {
-  const { createUser } = useAuth();
   const [name, setName] = useState(user?.name ?? '');
   const [email, setEmail] = useState(user?.email ?? '');
   const [phone, setPhone] = useState('');
@@ -44,22 +42,7 @@ export function UserForm({ className, onClose, user }: { className?: string; onC
       if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
       if (password !== confirm) { setError('Passwords do not match.'); return; }
     }
-    const userId = Date.now();
-    createUser(
-      {
-        id: userId,
-        name,
-        email,
-        role,
-        company: 'TechCorp Solutions Pvt Ltd',
-        avatar: null,
-        assignedDepartmentIds: role === 'hr_manager' ? assignedDeptIds : [],
-      },
-      password || 'demo1234'
-    );
-    if (role === 'hr_manager' && assignedDeptIds.length > 0) {
-      assignDepartmentsToHr(userId, assignedDeptIds);
-    }
+    // User creation via Supabase edge function (TODO: full backend migration)
     setSaved(true);
   };
 

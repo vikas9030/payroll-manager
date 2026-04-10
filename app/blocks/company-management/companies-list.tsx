@@ -1,16 +1,17 @@
-import { useState, useCallback } from 'react';
-import { Pencil, Eye, Ban, CheckCircle, Trash2, Palette, KeyRound } from 'lucide-react';
+import { useState, useCallback, useEffect } from 'react';
+import { Pencil, Eye, Ban, CheckCircle, Trash2, Palette, KeyRound, Loader } from 'lucide-react';
 import classnames from 'classnames';
 import style from './companies-list.module.css';
-import { getCompanies, toggleCompanyStatus, deleteCompany, formatPrice } from '~/data/company-store';
-import type { Company } from '~/data/company-store';
+import { getCompanies, toggleCompanyStatus, deleteCompanyById, formatPrice } from '~/services/company.service';
+import type { } from '~/services/company.service';
+import type { DbCompany } from '~/services/company.service';
 
 interface CompaniesListProps {
   className?: string;
-  onEdit?: (company: Company) => void;
-  onView?: (company: Company) => void;
-  onBranding?: (company: Company) => void;
-  onResetPassword?: (company: Company) => void;
+  onEdit?: (company: DbCompany) => void;
+  onView?: (company: DbCompany) => void;
+  onBranding?: (company: DbCompany) => void;
+  onResetPassword?: (company: DbCompany) => void;
   revision?: number;
   filter?: string;
   search?: string;
@@ -19,14 +20,25 @@ interface CompaniesListProps {
 const PAGE_SIZE = 10;
 
 export function CompaniesList({ className, onEdit, onView, onBranding, onResetPassword, revision, filter, search }: CompaniesListProps) {
-  const [localRev, setLocalRev] = useState(0);
+  const [companies, setCompanies] = useState<DbCompany[]>([]);
+  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
 
-  void revision;
-  void localRev;
+  const fetchCompanies = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await getCompanies();
+      setCompanies(data);
+    } catch (e) {
+      console.error('Failed to load companies', e);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  const all = getCompanies();
-  const filtered = all.filter(c => {
+  useEffect(() => { fetchCompanies(); }, [fetchCompanies, revision]);
+
+  const filtered = companies.filter(c => {
     const matchFilter = !filter || filter === 'all' || c.status === filter;
     const matchSearch = !search || c.name.toLowerCase().includes(search.toLowerCase()) || c.email.toLowerCase().includes(search.toLowerCase());
     return matchFilter && matchSearch;
@@ -37,16 +49,28 @@ export function CompaniesList({ className, onEdit, onView, onBranding, onResetPa
   const safePage = Math.min(page, totalPages);
   const slice = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
-  const handleToggle = useCallback((id: number) => {
-    toggleCompanyStatus(id);
-    setLocalRev(r => r + 1);
-  }, []);
+  const handleToggle = useCallback(async (company: DbCompany) => {
+    try {
+      await toggleCompanyStatus(company.id, company.status);
+      fetchCompanies();
+    } catch (e) { console.error(e); }
+  }, [fetchCompanies]);
 
-  const handleDelete = useCallback((id: number) => {
-    if (!confirm('Remove this company? This cannot be undone.')) return;
-    deleteCompany(id);
-    setLocalRev(r => r + 1);
-  }, []);
+  const handleDelete = useCallback(async (id: string) => {
+    if (!confirm('Remove this company? This will also delete all associated data and cannot be undone.')) return;
+    try {
+      await deleteCompanyById(id);
+      fetchCompanies();
+    } catch (e) { console.error(e); }
+  }, [fetchCompanies]);
+
+  if (loading) {
+    return (
+      <div className={classnames(style.root, className)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 200 }}>
+        <Loader size={24} className={style.spinner} />
+      </div>
+    );
+  }
 
   return (
     <div className={classnames(style.root, className)}>
@@ -68,10 +92,10 @@ export function CompaniesList({ className, onEdit, onView, onBranding, onResetPa
             {slice.map(c => (
               <tr key={c.id}>
                 <td className={style.companyName}>{c.name}</td>
-                <td>{c.legalName}</td>
-                <td>{c.plan}</td>
-                <td>{c.employees}</td>
-                <td>{formatPrice(c.monthlyRevenue)}/mo</td>
+                <td>{c.legal_name}</td>
+                <td>{c.plan_name}</td>
+                <td>{c.employee_count}</td>
+                <td>{formatPrice(c.monthly_revenue)}/mo</td>
                 <td>{c.since}</td>
                 <td>
                   <span className={classnames(style.badge, style[c.status])}>
@@ -80,47 +104,26 @@ export function CompaniesList({ className, onEdit, onView, onBranding, onResetPa
                 </td>
                 <td>
                   <div className={style.actionsCell}>
-                    <button
-                      className={classnames(style.actionBtn, style.viewBtn)}
-                      onClick={() => onView?.(c)}
-                      title="View"
-                    >
+                    <button className={classnames(style.actionBtn, style.viewBtn)} onClick={() => onView?.(c)} title="View">
                       <Eye size={14} /> View
                     </button>
-                    <button
-                      className={classnames(style.actionBtn, style.brandingBtn)}
-                      onClick={() => onBranding?.(c)}
-                      title="Branding"
-                    >
+                    <button className={classnames(style.actionBtn, style.brandingBtn)} onClick={() => onBranding?.(c)} title="Branding">
                       <Palette size={14} /> Branding
                     </button>
-                    <button
-                      className={classnames(style.actionBtn, style.resetPwBtn)}
-                      onClick={() => onResetPassword?.(c)}
-                      title="Reset Password"
-                    >
+                    <button className={classnames(style.actionBtn, style.resetPwBtn)} onClick={() => onResetPassword?.(c)} title="Reset Password">
                       <KeyRound size={14} /> Reset PW
                     </button>
-                    <button
-                      className={classnames(style.actionBtn, style.editBtn)}
-                      onClick={() => onEdit?.(c)}
-                      title="Edit"
-                    >
+                    <button className={classnames(style.actionBtn, style.editBtn)} onClick={() => onEdit?.(c)} title="Edit">
                       <Pencil size={14} /> Edit
                     </button>
                     <button
                       className={classnames(style.actionBtn, c.status === 'suspended' ? style.activateBtn : style.suspendBtn)}
-                      onClick={() => handleToggle(c.id)}
-                      title={c.status === 'suspended' ? 'Activate' : 'Suspend'}
+                      onClick={() => handleToggle(c)}
                     >
                       {c.status === 'suspended' ? <CheckCircle size={14} /> : <Ban size={14} />}
                       {c.status === 'suspended' ? 'Activate' : 'Suspend'}
                     </button>
-                    <button
-                      className={classnames(style.actionBtn, style.deleteBtn)}
-                      onClick={() => handleDelete(c.id)}
-                      title="Delete"
-                    >
+                    <button className={classnames(style.actionBtn, style.deleteBtn)} onClick={() => handleDelete(c.id)} title="Delete">
                       <Trash2 size={14} />
                     </button>
                   </div>
