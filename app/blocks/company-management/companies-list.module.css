@@ -17,6 +17,8 @@
 .editBtn:hover { background: var(--color-info-light, #e8f4fd); color: var(--color-info, #2196f3); border-color: var(--color-info, #2196f3); }
 .brandingBtn { color: var(--color-secondary); border-color: var(--color-secondary-light); }
 .brandingBtn:hover { background: var(--color-secondary-light); color: var(--color-secondary); }
+.resetPwBtn { color: #d97706; border-color: #fde68a; }
+.resetPwBtn:hover { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
 .suspendBtn { color: var(--color-warning); border-color: var(--color-warning-light); }
 .suspendBtn:hover { background: var(--color-warning-light); }
 .activateBtn { color: var(--color-success); border-color: var(--color-success-light); }

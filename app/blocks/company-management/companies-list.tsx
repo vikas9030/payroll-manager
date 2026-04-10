@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Pencil, Eye, Ban, CheckCircle, Trash2, Palette } from 'lucide-react';
+import { Pencil, Eye, Ban, CheckCircle, Trash2, Palette, KeyRound } from 'lucide-react';
 import classnames from 'classnames';
 import style from './companies-list.module.css';
 import { getCompanies, toggleCompanyStatus, deleteCompany, formatPrice } from '~/data/company-store';
@@ -10,6 +10,7 @@ interface CompaniesListProps {
   onEdit?: (company: Company) => void;
   onView?: (company: Company) => void;
   onBranding?: (company: Company) => void;
+  onResetPassword?: (company: Company) => void;
   revision?: number;
   filter?: string;
   search?: string;
@@ -17,7 +18,7 @@ interface CompaniesListProps {
 
 const PAGE_SIZE = 10;
 
-export function CompaniesList({ className, onEdit, onView, onBranding, revision, filter, search }: CompaniesListProps) {
+export function CompaniesList({ className, onEdit, onView, onBranding, onResetPassword, revision, filter, search }: CompaniesListProps) {
   const [localRev, setLocalRev] = useState(0);
   const [page, setPage] = useState(1);
 
@@ -92,6 +93,13 @@ export function CompaniesList({ className, onEdit, onView, onBranding, revision,
                       title="Branding"
                     >
                       <Palette size={14} /> Branding
+                    </button>
+                    <button
+                      className={classnames(style.actionBtn, style.resetPwBtn)}
+                      onClick={() => onResetPassword?.(c)}
+                      title="Reset Password"
+                    >
+                      <KeyRound size={14} /> Reset PW
                     </button>
                     <button
                       className={classnames(style.actionBtn, style.editBtn)}

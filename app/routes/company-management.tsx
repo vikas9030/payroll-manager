@@ -6,6 +6,7 @@ import { CompaniesList } from '~/blocks/company-management/companies-list';
 import { CreateCompanyButton } from '~/blocks/company-management/create-company-button';
 import { CompanyDetailsModal } from '~/blocks/company-management/company-details-modal';
 import { CompanyBrandingModal } from '~/blocks/company-management/company-branding-modal';
+import { ResetPasswordModal } from '~/blocks/company-management/reset-password-modal';
 import type { Company } from '~/data/company-store';
 
 type ModalMode = 'create' | 'edit' | 'view';
@@ -26,6 +27,7 @@ export default function CompanyManagement() {
   const [newCreds, setNewCreds] = useState<NewCredentials | null>(null);
   const [copied, setCopied] = useState(false);
   const [brandingCompany, setBrandingCompany] = useState<Company | null>(null);
+  const [resetPwCompany, setResetPwCompany] = useState<Company | null>(null);
 
   const openCreate = useCallback(() => {
     setSelectedCompany(null);
@@ -60,6 +62,14 @@ export default function CompanyManagement() {
 
   const closeBranding = useCallback(() => {
     setBrandingCompany(null);
+  }, []);
+
+  const openResetPassword = useCallback((company: Company) => {
+    setResetPwCompany(company);
+  }, []);
+
+  const closeResetPassword = useCallback(() => {
+    setResetPwCompany(null);
   }, []);
 
   const handleCreated = useCallback((email: string, password: string, companyName: string) => {
@@ -129,6 +139,7 @@ export default function CompanyManagement() {
         onEdit={openEdit}
         onView={openView}
         onBranding={openBranding}
+        onResetPassword={openResetPassword}
         revision={revision}
         filter={filter}
         search={search}
@@ -146,6 +157,12 @@ export default function CompanyManagement() {
         <CompanyBrandingModal
           company={brandingCompany}
           onClose={closeBranding}
+        />
+      )}
+      {resetPwCompany && (
+        <ResetPasswordModal
+          company={resetPwCompany}
+          onClose={closeResetPassword}
         />
       )}
     </div>
