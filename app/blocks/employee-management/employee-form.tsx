@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { X, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import classnames from 'classnames';
 import style from './employee-form.module.css';
-import { useAuth } from '~/hooks/use-auth';
+import { useAuth, useCurrentUser } from '~/hooks/use-auth';
 import type { UserRole } from '~/data/mock-data';
+import { getDepartments } from '~/data/department-store';
 
 const TABS = ['Personal', 'Employment', 'Salary', 'Bank & Tax', 'Documents', 'Login Access'];
 
@@ -22,6 +23,12 @@ function roleDashboard(role: UserRole): string {
 export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps) {
   const [tab, setTab] = useState(0);
   const { createUser } = useAuth();
+  const currentUser = useCurrentUser();
+
+  const allDepts = getDepartments();
+  const visibleDepts = currentUser.role === 'hr_manager'
+    ? allDepts.filter(d => currentUser.assignedDepartmentIds.includes(d.id))
+    : allDepts;
 
   // Login Access fields
   const [loginEmail, setLoginEmail] = useState(employee?.email ?? '');
@@ -47,6 +54,7 @@ export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps
         role: loginRole,
         company: 'TechCorp Solutions Pvt Ltd',
         avatar: null,
+        assignedDepartmentIds: [],
       },
       loginPassword
     );
@@ -89,7 +97,7 @@ export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps
           <div className={style.grid2}>
             <div className={style.formGroup}><label className={style.label}>Employee Code</label><input className={style.input} placeholder="EMP001" /></div>
             <div className={style.formGroup}><label className={style.label}>Joining Date</label><input type="date" className={style.input} /></div>
-            <div className={style.formGroup}><label className={style.label}>Department</label><select className={style.select}><option>Engineering</option><option>Sales</option><option>HR &amp; Admin</option><option>Finance</option></select></div>
+            <div className={style.formGroup}><label className={style.label}>Department</label><select className={style.select}>{visibleDepts.map(d => <option key={d.id} value={d.name}>{d.name}</option>)}</select></div>
             <div className={style.formGroup}><label className={style.label}>Designation</label><select className={style.select}><option>Software Engineer</option><option>Senior Engineer</option><option>Manager</option></select></div>
             <div className={style.formGroup}><label className={style.label}>Employment Type</label><select className={style.select}><option>Full-time</option><option>Part-time</option><option>Contract</option></select></div>
             <div className={style.formGroup}><label className={style.label}>Work Type</label><select className={style.select}><option>On-site</option><option>Remote</option><option>Hybrid</option></select></div>

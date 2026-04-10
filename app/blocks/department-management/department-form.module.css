@@ -1,13 +1,31 @@
 .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: var(--space-4); }
-.modal { background: var(--color-bg-card); border-radius: var(--radius-xl); padding: var(--space-8); width: 100%; max-width: 480px; box-shadow: var(--shadow-lg); }
-.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); }
+.modal { background: var(--color-bg-card); border-radius: var(--radius-xl); padding: var(--space-8); width: 100%; max-width: 520px; box-shadow: var(--shadow-lg); }
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
 .title { font-size: var(--text-xl); font-weight: 700; }
 .closeBtn { background: none; border: none; cursor: pointer; color: var(--color-text-muted); }
+
+/* Tabs */
+.tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-5); }
+.tabBtn { background: none; border: none; padding: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabBtnActive { color: var(--color-primary); border-bottom-color: var(--color-primary); font-weight: 600; }
+
 .formGroup { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-4); }
 .label { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-secondary); }
-.input { width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); background: var(--color-bg-card); color: var(--color-text); outline: none; }
+.input { width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); background: var(--color-bg-card); color: var(--color-text); outline: none; box-sizing: border-box; }
 .input:focus { border-color: var(--color-primary); }
-.actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-4); }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); }
 .btn { padding: var(--space-2) var(--space-6); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; cursor: pointer; border: 1px solid transparent; }
 .btnPrimary { background: var(--color-primary); color: white; }
 .btnOutline { border-color: var(--color-border); background: transparent; color: var(--color-text); }
+
+/* Assign HR tab */
+.assignHint { font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4); }
+.hrList { display: flex; flex-direction: column; gap: var(--space-2); max-height: 260px; overflow-y: auto; }
+.hrRow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; transition: background 0.15s; }
+.hrRow:hover { background: var(--color-bg-hover, rgba(0,0,0,0.03)); }
+.checkbox { width: 16px; height: 16px; accent-color: var(--color-primary); flex-shrink: 0; cursor: pointer; }
+.hrInfo { display: flex; flex-direction: column; gap: 2px; }
+.hrName { font-size: var(--text-sm); font-weight: 600; }
+.hrEmail { font-size: var(--text-xs, 0.75rem); color: var(--color-text-muted); }
+.emptyHr { font-size: var(--text-sm); color: var(--color-text-muted); padding: var(--space-4); text-align: center; background: var(--color-bg-subtle, rgba(0,0,0,0.03)); border-radius: var(--radius-md); }
+.savedMsg { font-size: var(--text-sm); font-weight: 600; color: var(--color-success, #276749); margin-top: var(--space-3); }

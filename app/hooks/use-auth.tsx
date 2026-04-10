@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback } from 'react';
 import type { UserRole } from '~/data/mock-data';
+import { getHrDepartmentIds, registerHrUser } from '~/data/department-store';
 
 export interface AuthUser {
   id: number;
@@ -8,6 +9,8 @@ export interface AuthUser {
   role: UserRole;
   company: string;
   avatar: null;
+  /** Department IDs this HR user is assigned to (empty for non-HR roles) */
+  assignedDepartmentIds: number[];
 }
 
 // Runtime credentials store — persists for the browser session
@@ -30,6 +33,7 @@ const DEMO_USERS: Record<string, AuthUser> = {
     role: 'super_admin',
     company: 'PayMaster Platform',
     avatar: null,
+    assignedDepartmentIds: [],
   },
   'employee@techcorp.in': {
     id: 2,
@@ -38,6 +42,7 @@ const DEMO_USERS: Record<string, AuthUser> = {
     role: 'employee',
     company: 'TechCorp Solutions Pvt Ltd',
     avatar: null,
+    assignedDepartmentIds: [],
   },
   'hr@techcorp.in': {
     id: 3,
@@ -46,6 +51,7 @@ const DEMO_USERS: Record<string, AuthUser> = {
     role: 'hr_manager',
     company: 'TechCorp Solutions Pvt Ltd',
     avatar: null,
+    assignedDepartmentIds: [],
   },
   'accountant@techcorp.in': {
     id: 4,
@@ -54,6 +60,7 @@ const DEMO_USERS: Record<string, AuthUser> = {
     role: 'accountant',
     company: 'TechCorp Solutions Pvt Ltd',
     avatar: null,
+    assignedDepartmentIds: [],
   },
 };
 
@@ -64,6 +71,7 @@ const DEFAULT_ADMIN: AuthUser = {
   role: 'company_admin',
   company: 'TechCorp Solutions Pvt Ltd',
   avatar: null,
+  assignedDepartmentIds: [],
 };
 
 const SESSION_KEY = 'paymaster_session';
@@ -91,6 +99,8 @@ interface AuthContextValue {
   logout: () => void;
   /** Register a new user account that can log in immediately */
   createUser: (user: AuthUser, password: string) => void;
+  /** Refresh assigned departments for the currently logged-in HR user */
+  refreshDepartments: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue>({
@@ -98,6 +108,7 @@ const AuthContext = createContext<AuthContextValue>({
   login: () => null,
   logout: () => {},
   createUser: () => {},
+  refreshDepartments: () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -111,14 +122,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (runtime) {
       // For runtime accounts require password match
       if (password !== undefined && runtime.password !== password) return null;
-      setUser(runtime.user);
-      writeSession(runtime.user);
-      return runtime.user;
+      const resolved: AuthUser = {
+        ...runtime.user,
+        assignedDepartmentIds: runtime.user.role === 'hr_manager'
+          ? getHrDepartmentIds(runtime.user.id)
+          : [],
+      };
+      setUser(resolved);
+      writeSession(resolved);
+      return resolved;
     }
 
     // Built-in demo accounts (accept any password)
-    const matched = DEMO_USERS[key] ?? (key === 'admin@techcorp.in' ? DEFAULT_ADMIN : null);
-    if (matched) {
+    const base = DEMO_USERS[key] ?? (key === 'admin@techcorp.in' ? DEFAULT_ADMIN : null);
+    if (base) {
+      const matched: AuthUser = {
+        ...base,
+        assignedDepartmentIds: base.role === 'hr_manager'
+          ? getHrDepartmentIds(base.id)
+          : [],
+      };
       setUser(matched);
       writeSession(matched);
       return matched;
@@ -137,10 +160,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const createUser = useCallback((newUser: AuthUser, password: string) => {
     registerCredential(newUser, password);
+    if (newUser.role === 'hr_manager') {
+      registerHrUser({ id: newUser.id, name: newUser.name, email: newUser.email });
+    }
+  }, []);
+
+  const refreshDepartments = useCallback(() => {
+    setUser(prev => {
+      if (!prev || prev.role !== 'hr_manager') return prev;
+      const updated = { ...prev, assignedDepartmentIds: getHrDepartmentIds(prev.id) };
+      writeSession(updated);
+      return updated;
+    });
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, createUser }}>
+    <AuthContext.Provider value={{ user, login, logout, createUser, refreshDepartments }}>
       {children}
     </AuthContext.Provider>
   );

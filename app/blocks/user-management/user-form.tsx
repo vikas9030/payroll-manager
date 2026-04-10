@@ -4,6 +4,7 @@ import classnames from 'classnames';
 import style from './user-form.module.css';
 import { useAuth } from '~/hooks/use-auth';
 import type { UserRole } from '~/data/mock-data';
+import { getDepartments, assignDepartmentsToHr } from '~/data/department-store';
 
 function roleDashboard(role: UserRole): string {
   if (role === 'hr_manager') return '/hr/dashboard';
@@ -20,6 +21,14 @@ export function UserForm({ className, onClose, user }: { className?: string; onC
   const [phone, setPhone] = useState('');
   const [role, setRole] = useState<UserRole>(user?.role ?? 'hr_manager');
   const [status, setStatus] = useState('active');
+  const [assignedDeptIds, setAssignedDeptIds] = useState<number[]>([]);
+  const allDepts = getDepartments();
+
+  const toggleDept = (deptId: number) => {
+    setAssignedDeptIds(prev =>
+      prev.includes(deptId) ? prev.filter(id => id !== deptId) : [...prev, deptId]
+    );
+  };
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -35,17 +44,22 @@ export function UserForm({ className, onClose, user }: { className?: string; onC
       if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
       if (password !== confirm) { setError('Passwords do not match.'); return; }
     }
+    const userId = Date.now();
     createUser(
       {
-        id: Date.now(),
+        id: userId,
         name,
         email,
         role,
         company: 'TechCorp Solutions Pvt Ltd',
         avatar: null,
+        assignedDepartmentIds: role === 'hr_manager' ? assignedDeptIds : [],
       },
       password || 'demo1234'
     );
+    if (role === 'hr_manager' && assignedDeptIds.length > 0) {
+      assignDepartmentsToHr(userId, assignedDeptIds);
+    }
     setSaved(true);
   };
 
@@ -116,6 +130,25 @@ export function UserForm({ className, onClose, user }: { className?: string; onC
               <option value="inactive">Inactive</option>
             </select>
           </div>
+          {role === 'hr_manager' && (
+            <div className={classnames(style.formGroup, style.full)}>
+              <label className={style.label}>Assigned Departments</label>
+              <div className={style.deptList}>
+                {allDepts.map(dept => (
+                  <label key={dept.id} className={style.deptRow}>
+                    <input
+                      type="checkbox"
+                      className={style.checkbox}
+                      checked={assignedDeptIds.includes(dept.id)}
+                      onChange={() => toggleDept(dept.id)}
+                    />
+                    <span>{dept.name}</span>
+                  </label>
+                ))}
+              </div>
+              <div className={style.deptHint}>HR Manager can only see and manage employees in assigned departments.</div>
+            </div>
+          )}
           <div className={classnames(style.formGroup, style.full, style.divider)} />
           <div className={style.formGroup}>
             <label className={style.label}>{user ? 'New Password' : 'Password'}</label>
