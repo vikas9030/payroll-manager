@@ -64,6 +64,16 @@ export function MainNavigationHeader({ className }: MainNavigationHeaderProps) {
   }, []);
 
   useEffect(() => {
+    if (sidebarOpen) {
+      document.body.classList.add('sidebar-open');
+      document.body.classList.remove('sidebar-closed');
+    } else {
+      document.body.classList.add('sidebar-closed');
+      document.body.classList.remove('sidebar-open');
+    }
+  }, [sidebarOpen]);
+
+  useEffect(() => {
     if (isMobile) setSidebarOpen(false);
   }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 

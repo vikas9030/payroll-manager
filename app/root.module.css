@@ -7,6 +7,10 @@
   transition: padding-left 0.25s ease;
 }
 
+:global(.sidebar-closed) .pageWrapper {
+  padding-left: 0;
+}
+
 .mainContent {
   flex: 1;
   padding: var(--space-8);
