@@ -10,6 +10,18 @@ export interface AuthUser {
   avatar: null;
 }
 
+// Runtime credentials store — persists for the browser session
+interface Credential {
+  user: AuthUser;
+  password: string;
+}
+
+const runtimeCredentials: Map<string, Credential> = new Map();
+
+export function registerCredential(user: AuthUser, password: string) {
+  runtimeCredentials.set(user.email.toLowerCase(), { user, password });
+}
+
 const DEMO_USERS: Record<string, AuthUser> = {
   'super@paymaster.in': {
     id: 0,
@@ -74,23 +86,48 @@ function writeSession(user: AuthUser | null) {
 
 interface AuthContextValue {
   user: AuthUser | null;
-  login: (email: string) => void;
+  /** Attempt login; returns the resolved AuthUser on success, null on failure */
+  login: (email: string, password?: string) => AuthUser | null;
   logout: () => void;
+  /** Register a new user account that can log in immediately */
+  createUser: (user: AuthUser, password: string) => void;
 }
 
 const AuthContext = createContext<AuthContextValue>({
   user: null,
-  login: () => {},
+  login: () => null,
   logout: () => {},
+  createUser: () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => readSession());
 
-  const login = useCallback((email: string) => {
-    const matched = DEMO_USERS[email.toLowerCase()] ?? DEFAULT_ADMIN;
-    setUser(matched);
-    writeSession(matched);
+  const login = useCallback((email: string, password?: string): AuthUser | null => {
+    const key = email.toLowerCase();
+
+    // Check runtime-created accounts first
+    const runtime = runtimeCredentials.get(key);
+    if (runtime) {
+      // For runtime accounts require password match
+      if (password !== undefined && runtime.password !== password) return null;
+      setUser(runtime.user);
+      writeSession(runtime.user);
+      return runtime.user;
+    }
+
+    // Built-in demo accounts (accept any password)
+    const matched = DEMO_USERS[key] ?? (key === 'admin@techcorp.in' ? DEFAULT_ADMIN : null);
+    if (matched) {
+      setUser(matched);
+      writeSession(matched);
+      return matched;
+    }
+
+    // Fallback — treat as company admin (original behaviour)
+    setUser(DEFAULT_ADMIN);
+    writeSession(DEFAULT_ADMIN);
+    return DEFAULT_ADMIN;
   }, []);
 
   const logout = useCallback(() => {
@@ -98,8 +135,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     writeSession(null);
   }, []);
 
+  const createUser = useCallback((newUser: AuthUser, password: string) => {
+    registerCredential(newUser, password);
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout, createUser }}>
       {children}
     </AuthContext.Provider>
   );

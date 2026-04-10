@@ -4,19 +4,21 @@ import { Eye, EyeOff, Zap } from 'lucide-react';
 import classnames from 'classnames';
 import style from './login-form.module.css';
 import { useAuth } from '~/hooks/use-auth';
+import type { UserRole } from '~/data/mock-data';
 
 export interface LoginFormProps {
   className?: string;
 }
 
-function getDashboardPath(email: string): string {
-  const e = email.toLowerCase();
-  if (e === 'super@paymaster.in') return '/super-admin/dashboard';
-  if (e === 'employee@techcorp.in') return '/employee/dashboard';
-  if (e === 'hr@techcorp.in') return '/hr/dashboard';
-  if (e === 'accountant@techcorp.in') return '/accountant/dashboard';
-  return '/company/dashboard';
-}
+const ROLE_PATHS: Record<UserRole, string> = {
+  super_admin: '/super-admin/dashboard',
+  company_admin: '/company/dashboard',
+  hr_manager: '/hr/dashboard',
+  accountant: '/accountant/dashboard',
+  employee: '/employee/dashboard',
+  payroll_officer: '/company/payroll',
+  finance_manager: '/company/reports',
+};
 
 const DEMO_CREDENTIALS = [
   { label: 'Super Admin', email: 'super@paymaster.in', role: 'Platform owner' },
@@ -49,8 +51,10 @@ export function LoginForm({ className }: LoginFormProps) {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      login(email);
-      navigate(getDashboardPath(email));
+      const resolvedUser = login(email, password);
+      if (!resolvedUser) { setError('Invalid credentials. Please try again.'); return; }
+      const path = ROLE_PATHS[resolvedUser.role] ?? '/company/dashboard';
+      navigate(path);
     }, 800);
   };
 

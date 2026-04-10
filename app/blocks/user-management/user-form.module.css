@@ -7,7 +7,23 @@
 .full { grid-column: 1/-1; }
 .formGroup { display: flex; flex-direction: column; gap: var(--space-1); }
 .label { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-secondary); }
-.input { width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); background: var(--color-bg-card); color: var(--color-text); outline: none; }
+.input { width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); background: var(--color-bg-card); color: var(--color-text); outline: none; box-sizing: border-box; }
+.input:focus { border-color: var(--color-primary); }
+.divider { border-top: 1px solid var(--color-border); padding-top: 0; margin-top: var(--space-2); }
+
+/* Password toggle */
+.inputWrap { position: relative; }
+.inputWrap .input { padding-right: 38px; }
+.eyeBtn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--color-text-muted); display: flex; align-items: center; }
+
+.errorMsg { color: var(--color-error, #e53e3e); font-size: var(--text-sm); font-weight: 500; }
+
+/* Success state */
+.savedBanner { display: flex; align-items: flex-start; gap: var(--space-3); background: var(--color-success-bg, #f0fff4); color: var(--color-success, #276749); border: 1px solid var(--color-success-border, #9ae6b4); border-radius: var(--radius-md); padding: var(--space-5); font-size: var(--text-sm); margin-bottom: var(--space-4); }
+.savedTitle { font-weight: 700; font-size: var(--text-base); margin-bottom: var(--space-2); }
+.savedMeta { margin-top: var(--space-1); display: flex; align-items: center; gap: var(--space-2); }
+.savedCode { font-family: monospace; background: rgba(0,0,0,0.07); padding: 2px 6px; border-radius: 4px; font-size: var(--text-xs, 0.75rem); }
+
 .actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); }
 .btn { padding: var(--space-2) var(--space-6); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; cursor: pointer; border: 1px solid transparent; }
 .btnPrimary { background: var(--color-primary); color: white; }

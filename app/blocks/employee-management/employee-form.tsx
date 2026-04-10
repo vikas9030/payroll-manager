@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
+import { X, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import classnames from 'classnames';
 import style from './employee-form.module.css';
+import { useAuth } from '~/hooks/use-auth';
+import type { UserRole } from '~/data/mock-data';
 
-const TABS = ['Personal', 'Employment', 'Salary', 'Bank & Tax', 'Documents'];
+const TABS = ['Personal', 'Employment', 'Salary', 'Bank & Tax', 'Documents', 'Login Access'];
 
 export interface EmployeeFormProps {
   className?: string;
@@ -11,8 +13,46 @@ export interface EmployeeFormProps {
   employee?: any;
 }
 
+function roleDashboard(role: UserRole): string {
+  if (role === 'hr_manager') return '/hr/dashboard';
+  if (role === 'accountant') return '/accountant/dashboard';
+  return '/employee/dashboard';
+}
+
 export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps) {
   const [tab, setTab] = useState(0);
+  const { createUser } = useAuth();
+
+  // Login Access fields
+  const [loginEmail, setLoginEmail] = useState(employee?.email ?? '');
+  const [loginRole, setLoginRole] = useState<UserRole>('employee');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginConfirm, setLoginConfirm] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [pwError, setPwError] = useState('');
+
+  const handleSave = () => {
+    setPwError('');
+    if (!loginEmail) { setPwError('Email is required.'); return; }
+    if (loginPassword.length < 6) { setPwError('Password must be at least 6 characters.'); return; }
+    if (loginPassword !== loginConfirm) { setPwError('Passwords do not match.'); return; }
+
+    createUser(
+      {
+        id: Date.now(),
+        name: employee?.name ?? loginEmail.split('@')[0],
+        email: loginEmail,
+        role: loginRole,
+        company: 'TechCorp Solutions Pvt Ltd',
+        avatar: null,
+      },
+      loginPassword
+    );
+    setSaved(true);
+  };
+
   return (
     <div className={style.overlay} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={classnames(style.modal, className)}>
@@ -21,8 +61,17 @@ export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps
           <button className={style.closeBtn} onClick={onClose}><X size={20} /></button>
         </div>
         <div className={style.tabs}>
-          {TABS.map((t, i) => <button key={t} className={classnames(style.tab, i === tab && style.tabActive)} onClick={() => setTab(i)}>{t}</button>)}
+          {TABS.map((t, i) => (
+            <button
+              key={t}
+              className={classnames(style.tab, i === tab && style.tabActive)}
+              onClick={() => setTab(i)}
+            >
+              {t}
+            </button>
+          ))}
         </div>
+
         {tab === 0 && (
           <div className={style.grid2}>
             <div className={style.formGroup}><label className={style.label}>First Name</label><input className={style.input} placeholder="First Name" /></div>
@@ -68,10 +117,93 @@ export function EmployeeForm({ className, onClose, employee }: EmployeeFormProps
             <div className={classnames(style.formGroup, style.full)}><label className={style.label}>ID Proof</label><input type="file" className={style.input} /></div>
           </div>
         )}
-        <div className={style.actions}>
-          <button className={classnames(style.btn, style.btnOutline)} onClick={onClose}>Cancel</button>
-          <button className={classnames(style.btn, style.btnPrimary)}>{employee ? 'Save Changes' : 'Create Employee'}</button>
-        </div>
+        {tab === 5 && (
+          <div className={style.loginAccessPane}>
+            <p className={style.loginAccessHint}>
+              Set login credentials so this person can access the portal. The account is activated immediately.
+            </p>
+            {saved ? (
+              <div className={style.savedBanner}>
+                <CheckCircle size={18} />
+                <span>Login credentials saved — they can sign in now.</span>
+                <code className={style.savedEmail}>{loginEmail}</code>
+              </div>
+            ) : (
+              <div className={style.grid2}>
+                <div className={classnames(style.formGroup, style.full)}>
+                  <label className={style.label}>Login Email</label>
+                  <input
+                    type="email"
+                    className={style.input}
+                    value={loginEmail}
+                    onChange={e => setLoginEmail(e.target.value)}
+                    placeholder="user@company.com"
+                  />
+                </div>
+                <div className={classnames(style.formGroup, style.full)}>
+                  <label className={style.label}>Role / Portal Access</label>
+                  <select
+                    className={style.select}
+                    value={loginRole}
+                    onChange={e => setLoginRole(e.target.value as UserRole)}
+                  >
+                    <option value="employee">Employee — Self-service portal</option>
+                    <option value="hr_manager">HR Manager — HR panel</option>
+                    <option value="accountant">Accountant — Finance panel</option>
+                  </select>
+                </div>
+                <div className={style.formGroup}>
+                  <label className={style.label}>Password</label>
+                  <div className={style.inputWrap}>
+                    <input
+                      type={showPw ? 'text' : 'password'}
+                      className={style.input}
+                      value={loginPassword}
+                      onChange={e => setLoginPassword(e.target.value)}
+                      placeholder="Min 6 characters"
+                    />
+                    <button type="button" className={style.eyeBtn} onClick={() => setShowPw(p => !p)}>
+                      {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
+                    </button>
+                  </div>
+                </div>
+                <div className={style.formGroup}>
+                  <label className={style.label}>Confirm Password</label>
+                  <div className={style.inputWrap}>
+                    <input
+                      type={showConfirm ? 'text' : 'password'}
+                      className={style.input}
+                      value={loginConfirm}
+                      onChange={e => setLoginConfirm(e.target.value)}
+                      placeholder="Repeat password"
+                    />
+                    <button type="button" className={style.eyeBtn} onClick={() => setShowConfirm(p => !p)}>
+                      {showConfirm ? <EyeOff size={15} /> : <Eye size={15} />}
+                    </button>
+                  </div>
+                </div>
+                {pwError && <div className={classnames(style.formGroup, style.full, style.errorMsg)}>{pwError}</div>}
+                <div className={classnames(style.formGroup, style.full)}>
+                  <button className={classnames(style.btn, style.btnPrimary)} type="button" onClick={handleSave}>
+                    Save Login Credentials
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab !== 5 && (
+          <div className={style.actions}>
+            <button className={classnames(style.btn, style.btnOutline)} onClick={onClose}>Cancel</button>
+            <button className={classnames(style.btn, style.btnPrimary)}>{employee ? 'Save Changes' : 'Create Employee'}</button>
+          </div>
+        )}
+        {tab === 5 && saved && (
+          <div className={style.actions}>
+            <button className={classnames(style.btn, style.btnOutline)} onClick={onClose}>Close</button>
+          </div>
+        )}
       </div>
     </div>
   );
