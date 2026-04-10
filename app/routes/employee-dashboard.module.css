@@ -1,4 +1,4 @@
-.root { max-width: 1200px; }
+.root { max-width: 1200px; margin: 0 auto; width: 100%; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-bottom: var(--space-6); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
 @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr 1fr; } }
