@@ -4,6 +4,22 @@
 
 export type CompanyStatus = 'active' | 'trial' | 'inactive' | 'suspended';
 
+export interface CompanyBranding {
+  appName: string;
+  logoUrl: string;
+  primaryColor: string;
+  accentColor: string;
+  sidebarColor: string;
+}
+
+export const DEFAULT_BRANDING: CompanyBranding = {
+  appName: 'PayMaster',
+  logoUrl: '',
+  primaryColor: '#4f46e5',
+  accentColor: '#7c3aed',
+  sidebarColor: '#0f0e2e',
+};
+
 export interface Company {
   id: number;
   name: string;
@@ -19,6 +35,7 @@ export interface Company {
   monthlyRevenue: number;
   status: CompanyStatus;
   since: string;
+  branding?: CompanyBranding;
 }
 
 let companies: Company[] = [
@@ -48,6 +65,15 @@ export function upsertCompany(company: Omit<Company, 'id'> & { id?: number }): C
   const newCompany: Company = { ...company, id: Date.now(), since, employees: 0, monthlyRevenue: 0 };
   companies = [...companies, newCompany];
   return newCompany;
+}
+
+export function updateCompanyBranding(id: number, branding: CompanyBranding): void {
+  companies = companies.map(c => c.id === id ? { ...c, branding } : c);
+}
+
+export function getCompanyBranding(id: number): CompanyBranding {
+  const company = companies.find(c => c.id === id);
+  return company?.branding ?? { ...DEFAULT_BRANDING };
 }
 
 export function toggleCompanyStatus(id: number): void {

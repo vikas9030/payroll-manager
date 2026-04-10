@@ -5,6 +5,7 @@ import style from './company-management.module.css';
 import { CompaniesList } from '~/blocks/company-management/companies-list';
 import { CreateCompanyButton } from '~/blocks/company-management/create-company-button';
 import { CompanyDetailsModal } from '~/blocks/company-management/company-details-modal';
+import { CompanyBrandingModal } from '~/blocks/company-management/company-branding-modal';
 import type { Company } from '~/data/company-store';
 
 type ModalMode = 'create' | 'edit' | 'view';
@@ -24,6 +25,7 @@ export default function CompanyManagement() {
   const [revision, setRevision] = useState(0);
   const [newCreds, setNewCreds] = useState<NewCredentials | null>(null);
   const [copied, setCopied] = useState(false);
+  const [brandingCompany, setBrandingCompany] = useState<Company | null>(null);
 
   const openCreate = useCallback(() => {
     setSelectedCompany(null);
@@ -50,6 +52,14 @@ export default function CompanyManagement() {
 
   const handleSaved = useCallback(() => {
     setRevision(r => r + 1);
+  }, []);
+
+  const openBranding = useCallback((company: Company) => {
+    setBrandingCompany(company);
+  }, []);
+
+  const closeBranding = useCallback(() => {
+    setBrandingCompany(null);
   }, []);
 
   const handleCreated = useCallback((email: string, password: string, companyName: string) => {
@@ -118,6 +128,7 @@ export default function CompanyManagement() {
       <CompaniesList
         onEdit={openEdit}
         onView={openView}
+        onBranding={openBranding}
         revision={revision}
         filter={filter}
         search={search}
@@ -129,6 +140,12 @@ export default function CompanyManagement() {
           onClose={handleClose}
           onSaved={handleSaved}
           onCreated={handleCreated}
+        />
+      )}
+      {brandingCompany && (
+        <CompanyBrandingModal
+          company={brandingCompany}
+          onClose={closeBranding}
         />
       )}
     </div>
