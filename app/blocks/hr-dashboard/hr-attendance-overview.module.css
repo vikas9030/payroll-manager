@@ -1,0 +1,10 @@
+.root { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+.title { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-4); }
+.bars { display: flex; flex-direction: column; gap: var(--space-3); }
+.barRow { display: flex; align-items: center; gap: var(--space-3); }
+.barLabel { font-size: var(--text-sm); color: var(--color-text-secondary); width: 80px; flex-shrink: 0; }
+.barTrack { flex: 1; height: 8px; background: var(--color-border); border-radius: 99px; overflow: hidden; }
+.barFill { height: 100%; border-radius: 99px; }
+.barVal { font-size: var(--text-xs); font-weight: 600; width: 36px; text-align: right; }
+.link { display: inline-block; margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-primary); text-decoration: none; font-weight: 600; }
+.link:hover { text-decoration: underline; }

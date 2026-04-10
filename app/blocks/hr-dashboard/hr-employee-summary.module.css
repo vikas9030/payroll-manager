@@ -1,0 +1,9 @@
+.root { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+.title { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-4); }
+.list { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+.row:last-child { border-bottom: none; }
+.rowLabel { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.rowVal { font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
+.link { font-size: var(--text-sm); color: var(--color-primary); text-decoration: none; font-weight: 600; }
+.link:hover { text-decoration: underline; }

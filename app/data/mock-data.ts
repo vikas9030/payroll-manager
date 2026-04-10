@@ -88,6 +88,63 @@ export const EMPLOYEE_NAV = [
   },
 ];
 
+export const HR_MANAGER_NAV = [
+  {
+    section: 'OVERVIEW',
+    items: [
+      { label: 'Dashboard', path: '/hr/dashboard', icon: 'LayoutDashboard' },
+    ],
+  },
+  {
+    section: 'HR MANAGEMENT',
+    items: [
+      { label: 'Employees', path: '/company/employees', icon: 'Users' },
+      { label: 'Departments', path: '/company/departments', icon: 'Building2' },
+      { label: 'Designations', path: '/company/designations', icon: 'Briefcase' },
+      { label: 'Attendance', path: '/company/attendance', icon: 'Clock' },
+      { label: 'Leave Management', path: '/company/leaves', icon: 'CalendarDays' },
+    ],
+  },
+  {
+    section: 'REPORTS',
+    items: [
+      { label: 'Reports & Analytics', path: '/company/reports', icon: 'BarChart3' },
+      { label: 'Notifications', path: '/company/notifications', icon: 'Bell' },
+    ],
+  },
+];
+
+export const ACCOUNTANT_NAV = [
+  {
+    section: 'OVERVIEW',
+    items: [
+      { label: 'Dashboard', path: '/accountant/dashboard', icon: 'LayoutDashboard' },
+    ],
+  },
+  {
+    section: 'PAYROLL & FINANCE',
+    items: [
+      { label: 'Salary Structures', path: '/company/salary-structures', icon: 'Layers' },
+      { label: 'Payroll Processing', path: '/company/payroll', icon: 'Calculator' },
+      { label: 'Payslips', path: '/company/payslips', icon: 'FileText' },
+      { label: 'Payout Tracking', path: '/company/payouts', icon: 'Banknote' },
+    ],
+  },
+  {
+    section: 'BILLING',
+    items: [
+      { label: 'Invoices', path: '/company/invoices', icon: 'Receipt' },
+      { label: 'Payments', path: '/company/payments', icon: 'DollarSign' },
+    ],
+  },
+  {
+    section: 'REPORTS',
+    items: [
+      { label: 'Reports & Analytics', path: '/company/reports', icon: 'BarChart3' },
+    ],
+  },
+];
+
 export const BREADCRUMB_MAP: Record<string, string[]> = {
   '/': ['Home'],
   '/login': ['Login'],
@@ -121,6 +178,8 @@ export const BREADCRUMB_MAP: Record<string, string[]> = {
   '/employee/payslips': ['Employee Portal', 'My Payslips'],
   '/employee/notices': ['Employee Portal', 'Notices'],
   '/employee/settings': ['Employee Portal', 'Settings'],
+  '/hr/dashboard': ['HR Panel', 'Dashboard'],
+  '/accountant/dashboard': ['Accountant Panel', 'Dashboard'],
   '/forgot-password': ['Forgot Password'],
   '/reset-password': ['Reset Password'],
 };

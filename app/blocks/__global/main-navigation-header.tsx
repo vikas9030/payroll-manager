@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { Menu, Bell, Settings, LogOut, User, ChevronDown, Zap, Building2, LayoutDashboard, Users, Briefcase, Clock, CalendarDays, Layers, Calculator, FileText, Banknote, CreditCard, Receipt, DollarSign, Contact, BarChart3, Shield, UserCog, Package } from 'lucide-react';
 import classnames from 'classnames';
 import style from './main-navigation-header.module.css';
-import { NAV_ITEMS, SUPER_ADMIN_NAV, EMPLOYEE_NAV } from '~/data/mock-data';
+import { NAV_ITEMS, SUPER_ADMIN_NAV, EMPLOYEE_NAV, HR_MANAGER_NAV, ACCOUNTANT_NAV } from '~/data/mock-data';
 import { useCurrentUser, useAuth } from '~/hooks/use-auth';
 import type { UserRole } from '~/data/mock-data';
 
@@ -19,6 +19,8 @@ export interface MainNavigationHeaderProps {
 function getNavForRole(role: UserRole) {
   if (role === 'super_admin') return SUPER_ADMIN_NAV;
   if (role === 'employee') return EMPLOYEE_NAV;
+  if (role === 'hr_manager') return HR_MANAGER_NAV;
+  if (role === 'accountant') return ACCOUNTANT_NAV;
   return NAV_ITEMS;
 }
 
@@ -33,6 +35,8 @@ function formatRole(role: string) {
 function getSettingsPath(role: UserRole): string {
   if (role === 'super_admin') return '/super-admin/dashboard';
   if (role === 'employee') return '/employee/settings';
+  if (role === 'hr_manager') return '/hr/dashboard';
+  if (role === 'accountant') return '/accountant/dashboard';
   return '/company/settings';
 }
 

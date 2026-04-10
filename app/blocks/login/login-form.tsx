@@ -13,6 +13,8 @@ function getDashboardPath(email: string): string {
   const e = email.toLowerCase();
   if (e === 'super@paymaster.in') return '/super-admin/dashboard';
   if (e === 'employee@techcorp.in') return '/employee/dashboard';
+  if (e === 'hr@techcorp.in') return '/hr/dashboard';
+  if (e === 'accountant@techcorp.in') return '/accountant/dashboard';
   return '/company/dashboard';
 }
 

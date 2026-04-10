@@ -35,6 +35,8 @@ export default [
   route("/employee/payslips", "routes/employee-payslips.tsx"),
   route("/employee/notices", "routes/company-notices.tsx"),
   route("/employee/settings", "routes/employee-settings.tsx"),
+  route("/hr/dashboard", "routes/hr-dashboard.tsx"),
+  route("/accountant/dashboard", "routes/accountant-dashboard.tsx"),
   route("/forgot-password", "routes/forgot-password.tsx"),
   route("/reset-password/:token", "routes/reset-password.tsx"),
 ] satisfies RouteConfig;

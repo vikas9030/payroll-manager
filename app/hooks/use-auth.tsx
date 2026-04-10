@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback } from 'react';
 import type { UserRole } from '~/data/mock-data';
 
 export interface AuthUser {
@@ -24,6 +24,22 @@ const DEMO_USERS: Record<string, AuthUser> = {
     name: 'Priya Nair',
     email: 'employee@techcorp.in',
     role: 'employee',
+    company: 'TechCorp Solutions Pvt Ltd',
+    avatar: null,
+  },
+  'hr@techcorp.in': {
+    id: 3,
+    name: 'Sneha Patel',
+    email: 'hr@techcorp.in',
+    role: 'hr_manager',
+    company: 'TechCorp Solutions Pvt Ltd',
+    avatar: null,
+  },
+  'accountant@techcorp.in': {
+    id: 4,
+    name: 'Vikram Joshi',
+    email: 'accountant@techcorp.in',
+    role: 'accountant',
     company: 'TechCorp Solutions Pvt Ltd',
     avatar: null,
   },
