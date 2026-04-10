@@ -8,8 +8,8 @@
   border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
-  padding: 0 var(--space-6);
-  gap: var(--space-4);
+  padding: 0 var(--space-4);
+  gap: var(--space-3);
   z-index: 100;
   box-shadow: 0 2px 16px rgba(15, 14, 46, 0.07);
   backdrop-filter: blur(16px);
@@ -24,8 +24,8 @@
 }
 
 .logoIcon {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   background: var(--gradient-primary);
   border-radius: var(--radius-md);
   display: flex;
@@ -35,6 +35,7 @@
   box-shadow: var(--shadow-primary);
   position: relative;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .logoIcon::before {
@@ -71,6 +72,7 @@
   background: transparent;
   border: none;
   transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
 }
 
 .menuToggle:hover {
@@ -93,12 +95,13 @@
   color: var(--color-primary);
   font-weight: 600;
   border: 1px solid rgba(79, 70, 229, 0.15);
+  flex-shrink: 0;
 }
 
 .companyName {
   font-weight: 700;
   color: var(--color-primary);
-  max-width: 180px;
+  max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -107,7 +110,7 @@
 .headerActions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .iconBtn {
@@ -115,14 +118,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-md);
   color: var(--color-text-secondary);
   cursor: pointer;
   background: transparent;
   border: none;
   transition: background 0.15s, color 0.15s, transform 0.15s;
+  flex-shrink: 0;
 }
 
 .iconBtn:hover {
@@ -159,8 +163,8 @@
 }
 
 .avatar {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-full);
   background: var(--gradient-primary);
   display: flex;
@@ -182,7 +186,7 @@
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--color-text);
-  max-width: 120px;
+  max-width: 110px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -225,6 +229,7 @@
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   margin-top: 2px;
+  word-break: break-all;
 }
 
 .dropdownItem {
@@ -242,6 +247,7 @@
   text-align: left;
   text-decoration: none;
   transition: background 0.12s, color 0.12s;
+  min-height: 44px;
 }
 
 .dropdownItem:hover {
@@ -323,7 +329,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 9px var(--space-4);
+  padding: 10px var(--space-4);
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-sidebar-text);
@@ -333,6 +339,7 @@
   margin: 1px var(--space-3);
   border-radius: var(--radius-md);
   letter-spacing: -0.01em;
+  min-height: 40px;
 }
 
 .sidebarItem svg {
@@ -372,4 +379,11 @@
 @media (max-width: 768px) {
   .companyBadge { display: none; }
   .avatarInfo { display: none; }
+  .root { padding: 0 var(--space-3); gap: var(--space-2); }
+  .logoText { font-size: var(--text-base); }
+}
+
+@media (max-width: 480px) {
+  .logoText { display: none; }
+  .iconBtn:not(:last-child) { display: none; }
 }

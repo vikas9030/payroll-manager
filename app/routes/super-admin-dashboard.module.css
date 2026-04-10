@@ -4,3 +4,7 @@
 .subtitle { font-size: var(--text-sm); color: var(--color-text-secondary); margin-top: var(--space-1); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
 @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .title { font-size: var(--text-xl); }
+  .pageHeader { margin-bottom: var(--space-4); }
+}

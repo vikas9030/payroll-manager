@@ -20,4 +20,11 @@
 .viewRow { display: flex; flex-direction: column; gap: var(--space-1); }
 .viewLabel { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
 .viewValue { font-size: var(--text-sm); color: var(--color-text); }
-@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } .viewGrid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .overlay { padding: var(--space-2); align-items: flex-start; }
+  .modal { padding: var(--space-4); border-radius: var(--radius-lg); max-height: none; }
+  .grid2 { grid-template-columns: 1fr; }
+  .viewGrid { grid-template-columns: 1fr; }
+  .actions { flex-wrap: wrap; }
+  .btn { flex: 1; text-align: center; }
+}

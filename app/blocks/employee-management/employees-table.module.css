@@ -17,4 +17,11 @@
 .actionBtn { padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); font-size: var(--text-xs); font-weight: 600; cursor: pointer; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); white-space: nowrap; }
 .actionBtn:hover { background: var(--color-bg-hover); }
 .pagination { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-5); font-size: var(--text-sm); color: var(--color-text-secondary); border-top: 1px solid var(--color-border); }
-.pageBtn { padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: transparent; cursor: pointer; font-size: var(--text-sm); }
+.pageBtn { padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: transparent; cursor: pointer; font-size: var(--text-sm); min-height: 36px; }
+
+@media (max-width: 640px) {
+  .root { border-radius: var(--radius-md); }
+  .tableWrap { -webkit-overflow-scrolling: touch; }
+  .table { min-width: 560px; }
+  .pagination { flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); }
+}

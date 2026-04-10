@@ -20,6 +20,26 @@ export const DEFAULT_BRANDING: CompanyBranding = {
   sidebarColor: '#0f0e2e',
 };
 
+export interface PayslipConfig {
+  headerText: string;
+  footerText: string;
+  primaryColor: string;
+  logoUrl: string;
+  showCompanyAddress: boolean;
+  showBankDetails: boolean;
+  signatureText: string;
+}
+
+export const DEFAULT_PAYSLIP_CONFIG: PayslipConfig = {
+  headerText: 'SALARY PAYSLIP',
+  footerText: 'This is a computer-generated payslip and does not require a signature.',
+  primaryColor: '#4f46e5',
+  logoUrl: '',
+  showCompanyAddress: true,
+  showBankDetails: true,
+  signatureText: 'Authorised Signatory',
+};
+
 export interface Company {
   id: number;
   name: string;
@@ -36,6 +56,7 @@ export interface Company {
   status: CompanyStatus;
   since: string;
   branding?: CompanyBranding;
+  payslipConfig?: PayslipConfig;
 }
 
 let companies: Company[] = [
@@ -74,6 +95,15 @@ export function updateCompanyBranding(id: number, branding: CompanyBranding): vo
 export function getCompanyBranding(id: number): CompanyBranding {
   const company = companies.find(c => c.id === id);
   return company?.branding ?? { ...DEFAULT_BRANDING };
+}
+
+export function updatePayslipConfig(id: number, config: PayslipConfig): void {
+  companies = companies.map(c => c.id === id ? { ...c, payslipConfig: config } : c);
+}
+
+export function getPayslipConfig(id: number): PayslipConfig {
+  const company = companies.find(c => c.id === id);
+  return company?.payslipConfig ?? { ...DEFAULT_PAYSLIP_CONFIG };
 }
 
 export function toggleCompanyStatus(id: number): void {
