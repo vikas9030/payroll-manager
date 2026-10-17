@@ -1,0 +1,1161 @@
+{
+  "title": "PayMaster - Enterprise Payroll & Billing SaaS Platform",
+  "description": "PayMaster is a comprehensive, production-grade multi-tenant SaaS platform for Indian businesses combining payroll management, employee administration, attendance tracking, leave management, subscription billing, contact management, and Razorpay payment integration. Built for Super Admins, Company Admins, HR teams, Payroll Officers, Accountants, and Employees, PayMaster provides role-based dashboards, compliance-ready payroll processing, automated invoicing, and complete audit trails. The platform preserves all existing functionality while extending into a full enterprise SaaS solution with modern, responsive UI and scalable architecture.",
+  "globalHeaderBlocks": [
+    {
+      "name": "Main Navigation Header",
+      "description": "Top navigation bar with logo, user profile dropdown, notifications bell, and role-based menu toggle. Displays current company name, user role, and provides quick access to settings and logout. Responsive on all devices with hamburger menu on mobile.",
+      "id": "bcc4ff10-8f3d-4477-a4cb-7f48d2fd667f"
+    },
+    {
+      "name": "Breadcrumb Navigation",
+      "description": "Secondary navigation showing current page hierarchy and location within the app. Allows quick navigation back to parent pages and displays current page title.",
+      "id": "a65a5423-4e17-4e81-b0cf-737084aea387"
+    }
+  ],
+  "globalFooterBlocks": [
+    {
+      "name": "Footer Information",
+      "description": "Displays app version, copyright, support links, and quick links to documentation. Shows current environment (test/live) for Razorpay integration awareness.",
+      "id": "4ba4a21e-ea2f-4654-a054-ca22fc4317f2"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "description": "Main dashboard landing page that adapts based on user role. Super Admins see platform-level KPIs, Company Admins see company dashboards, Employees see their personal dashboards. Displays key metrics, recent activities, and role-appropriate action items.",
+      "uri": "/",
+      "blocks": [
+        {
+          "name": "Dashboard Hero Section",
+          "description": "Role-specific welcome message with quick action buttons. Shows user name, company, and current date/time with greeting.",
+          "id": "043af892-8ca3-4e4f-8bda-491b1b1cb867"
+        },
+        {
+          "name": "Key Performance Indicators",
+          "description": "Grid of metric cards showing role-appropriate KPIs: Super Admin sees total companies/revenue, Company Admin sees employee count/payroll status, Employee sees attendance/leave balance.",
+          "id": "9645b646-1553-4a2a-8884-82961f7ee106"
+        },
+        {
+          "name": "Analytics Charts",
+          "description": "Visual charts for payroll trends, attendance patterns, and billing metrics. Includes line charts for revenue trends and pie charts for employee distribution.",
+          "id": "e53dbc3a-f69e-4161-81dc-fd03da2e2d20"
+        },
+        {
+          "name": "Recent Activity Feed",
+          "description": "Timeline of recent actions like payroll processed, leaves approved, invoices generated, payments received. Shows timestamp and action performer.",
+          "id": "0f081324-44ec-4f54-b5ab-33d993d151cf"
+        },
+        {
+          "name": "Quick Action Buttons",
+          "description": "Prominent buttons for common tasks: Run Payroll, Generate Payslips, Process Attendance, Create Invoice, Apply Leave based on user role.",
+          "id": "14480369-d0b7-490d-9794-12755b8f3bee"
+        }
+      ],
+      "id": "9f2aa764-f31f-4632-b2c3-10dc7daaf450"
+    },
+    {
+      "name": "Login",
+      "description": "Secure login page with email/phone and password fields. Includes forgot password link, remember me option, and first-time setup detection for initial super admin creation.",
+      "uri": "/login",
+      "blocks": [
+        {
+          "name": "Login Form",
+          "description": "Email/phone input, password field with show/hide toggle, remember me checkbox, and login button. Form validation with error messages.",
+          "id": "90ebc315-104d-4150-a99e-b9d11af45778"
+        },
+        {
+          "name": "Forgot Password Link",
+          "description": "Link to password recovery flow with email verification and reset token handling.",
+          "id": "4c56b6a4-9643-41a0-97f8-2f36f802f2c1"
+        },
+        {
+          "name": "Signup Link",
+          "description": "Navigation to company signup page for new customers.",
+          "id": "cda7984b-fece-4ecd-91cd-47d3f9001b3c"
+        },
+        {
+          "name": "Branding Section",
+          "description": "PayMaster logo, tagline, and product benefits highlights on the left side of login form.",
+          "id": "ab20aa4b-0178-42ba-a767-ca4334f5e592"
+        }
+      ],
+      "id": "e122339e-7485-4397-b79c-db272907abc9"
+    },
+    {
+      "name": "Company Signup",
+      "description": "Multi-step company registration form for new SaaS customers. Collects company details, admin credentials, and subscription plan selection.",
+      "uri": "/signup",
+      "blocks": [
+        {
+          "name": "Company Details Step",
+          "description": "Form for company name, legal name, email, phone, website, GST/PAN, address, city, state, country, pincode. Includes validation and duplicate company check.",
+          "id": "c697482d-d853-4c28-b607-6769fb62e33d"
+        },
+        {
+          "name": "Admin Credentials Step",
+          "description": "Form for admin user creation with name, email, phone, password with strength indicator, and confirm password.",
+          "id": "cb07473d-8493-410c-9683-0df5c280bd1c"
+        },
+        {
+          "name": "Plan Selection Step",
+          "description": "Display available subscription plans with pricing, features, employee limits, and trial period info. Plan selection with continue button.",
+          "id": "f1faaad3-9ad2-4fa3-8446-61d2e96e18ff"
+        },
+        {
+          "name": "Confirmation Step",
+          "description": "Summary of entered details with option to edit, terms and conditions checkbox, and final submit button.",
+          "id": "429ffdc5-836c-4c1f-a83f-46a1c4e7ca75"
+        },
+        {
+          "name": "Progress Indicator",
+          "description": "Visual step indicator showing current step and completion progress.",
+          "id": "1e72c1a0-d48d-43ad-933b-142436d85785"
+        }
+      ],
+      "id": "cdde05df-43f8-4b40-82ac-c8b957f437e1"
+    },
+    {
+      "name": "Super Admin Dashboard",
+      "description": "Platform-level overview dashboard for super admins showing all companies, subscriptions, revenue, payments, and system health. Includes company management, plan management, and subscription monitoring.",
+      "uri": "/super-admin/dashboard",
+      "blocks": [
+        {
+          "name": "Platform KPI Cards",
+          "description": "Cards displaying total companies, active subscriptions, monthly revenue, failed payments, overdue invoices, active users, and payroll usage trends.",
+          "id": "de22b21f-7df1-4a28-b715-92c30268e9f3"
+        },
+        {
+          "name": "Companies Management",
+          "description": "Table listing all companies with status, subscription plan, revenue, employee count, and action buttons for create/edit/suspend/view.",
+          "id": "d8d9a6aa-c3cd-4449-9833-53aab2ff5511"
+        },
+        {
+          "name": "Subscriptions Overview",
+          "description": "List of active, expired, and past-due subscriptions with renewal dates, plan details, and payment status. Filter and sort options.",
+          "id": "4f5124ad-1f36-4a11-8caf-67d44aac588d"
+        },
+        {
+          "name": "Payment Monitoring",
+          "description": "Recent payments, failed payments, retry options, and payment analytics. Includes Razorpay payment status tracking.",
+          "id": "68eb422d-710c-489d-ae77-2369a13ec02f"
+        },
+        {
+          "name": "Invoice Monitoring",
+          "description": "Invoice list with status, amount, due date, and payment tracking. Filter by status, date range, and company.",
+          "id": "7de913ab-1920-421b-9559-61c29314fcdc"
+        }
+      ],
+      "id": "24842055-e425-4a48-8de3-c883239d3f2d"
+    },
+    {
+      "name": "Company Management",
+      "description": "Comprehensive company/tenant management page for super admins. Create, edit, view, and manage company details, settings, and subscription status.",
+      "uri": "/super-admin/companies",
+      "blocks": [
+        {
+          "name": "Companies List",
+          "description": "Table with company name, legal name, status, subscription plan, active employees, revenue, and action buttons. Includes search, filter, and pagination.",
+          "id": "bace10de-71a8-498e-825b-ca67401fa780"
+        },
+        {
+          "name": "Create Company Button",
+          "description": "Prominent button to open company creation modal/form.",
+          "id": "dfa58ba6-2cc9-4ca0-933f-f9f4eb31e88d"
+        },
+        {
+          "name": "Company Details Modal",
+          "description": "Form to create/edit company with fields: name, legal name, logo, address, city, state, country, pincode, PAN, TAN, GST, email, support email, phone, website, timezone, payroll settings, billing settings, and active/inactive toggle.",
+          "id": "3d21eaaf-d685-4a2b-ad34-9ece5ac2390e"
+        }
+      ],
+      "id": "acbd3c26-4936-4c98-9ca1-b54bfd1aa03c"
+    },
+    {
+      "name": "Plans Management",
+      "description": "Manage subscription plans available to companies. Create, edit, and view plans with pricing, features, employee limits, and billing cycles.",
+      "uri": "/super-admin/plans",
+      "blocks": [
+        {
+          "name": "Plans List",
+          "description": "Table showing all plans with name, code, pricing (monthly/yearly), employee limit, features count, status, and action buttons.",
+          "id": "f999dad4-ece9-4fb7-86f7-2873ba66f75a"
+        },
+        {
+          "name": "Create Plan Button",
+          "description": "Button to open plan creation form.",
+          "id": "c4029400-2f68-4509-9699-74c2595b3242"
+        },
+        {
+          "name": "Plan Form",
+          "description": "Form with plan name, code, description, billing cycles (monthly/yearly), prices, setup fee, employee limit, feature list, tax settings, and active/inactive toggle.",
+          "id": "bf498a15-615f-4419-90f2-c8ee5275d5bb"
+        }
+      ],
+      "id": "49eee077-58d6-4a06-b2e4-15a904ed7e98"
+    },
+    {
+      "name": "Company Admin Dashboard",
+      "description": "Company-level dashboard for admins and HR managers showing employees, payroll status, attendance, leave requests, billing, and company-specific metrics.",
+      "uri": "/company/dashboard",
+      "blocks": [
+        {
+          "name": "Company KPI Cards",
+          "description": "Cards showing total employees, today's attendance, pending leave requests, current payroll status, unpaid invoices, subscription status, and recent activities.",
+          "id": "c7cd84cd-87e8-4fec-ba36-ea68bc525854"
+        },
+        {
+          "name": "Employee Summary",
+          "description": "Quick view of employee count by status, department, and designation with links to employee management.",
+          "id": "de66b8b1-e728-4871-a356-a5aa28be0022"
+        },
+        {
+          "name": "Payroll Status",
+          "description": "Current payroll month status, last processed date, pending payroll, and quick link to payroll processing.",
+          "id": "e799cee8-cb80-4322-bde7-4ac8314911ee"
+        },
+        {
+          "name": "Attendance Overview",
+          "description": "Today's attendance summary, present/absent counts, and link to detailed attendance tracking.",
+          "id": "2d58b765-8dad-4312-8a44-2d27aabd16d6"
+        },
+        {
+          "name": "Leave Requests",
+          "description": "Pending leave requests with employee name, dates, and quick approve/reject buttons.",
+          "id": "e85c0aad-ea05-42f3-a150-b0a5597c49b1"
+        },
+        {
+          "name": "Billing Summary",
+          "description": "Current subscription plan, renewal date, unpaid invoices, and link to billing management.",
+          "id": "870876c6-73f2-4ddf-ba30-24112f54787f"
+        }
+      ],
+      "id": "0fd44374-8a4c-4346-ad32-76a6f6bccac4"
+    },
+    {
+      "name": "Employee Management",
+      "description": "Complete employee management system with list, add, edit, delete, and view employee profiles. Includes employee details, salary setup, bank details, documents, and status management.",
+      "uri": "/company/employees",
+      "blocks": [
+        {
+          "name": "Employee List Header",
+          "description": "Title, search bar, filter buttons (by department, designation, status), and create employee button.",
+          "id": "01580e08-f24b-4cb6-9609-c851e9458def"
+        },
+        {
+          "name": "Employees Table",
+          "description": "Table with employee code, name, department, designation, email, phone, joining date, status, and action buttons (view, edit, delete). Includes pagination and sorting.",
+          "id": "04a464cb-faba-490c-b587-c39611986631"
+        },
+        {
+          "name": "Create Employee Button",
+          "description": "Prominent button to open employee creation form.",
+          "id": "25b00304-c5a1-4d13-94ad-444b9f17ff5a"
+        },
+        {
+          "name": "Employee Form",
+          "description": "Comprehensive form with personal details (name, email, phone, DOB, gender, address), employment details (code, joining date, department, designation, reporting manager, work location, work type, employment type), salary setup, bank details (account number, IFSC, bank name), tax IDs (Aadhaar, PAN), emergency contact, and document upload.",
+          "id": "4a8e4982-ae94-43b7-b17e-998c4b34b557"
+        },
+        {
+          "name": "Employee Profile View",
+          "description": "Detailed employee profile page with all information, salary structure, documents, notes, and action buttons for edit/deactivate/delete.",
+          "id": "fbe2a083-886a-4c5e-8e1d-117f17aa8bd7"
+        }
+      ],
+      "id": "8f25a8ad-76c9-4dd5-848b-4fbb7c0cbfe8"
+    },
+    {
+      "name": "Department Management",
+      "description": "Manage company departments with CRUD operations. Assign department heads and view employees in each department.",
+      "uri": "/company/departments",
+      "blocks": [
+        {
+          "name": "Departments List",
+          "description": "Table with department name, description, head name, employee count, status, and action buttons.",
+          "id": "88645206-16b8-45ed-ba63-ef5e828f07c2"
+        },
+        {
+          "name": "Create Department Button",
+          "description": "Button to open department creation form.",
+          "id": "ddacf953-6d64-43fa-a725-b3f022bb4b9f"
+        },
+        {
+          "name": "Department Form",
+          "description": "Form with department name, description, department head selection (dropdown of employees), and active/inactive toggle.",
+          "id": "7154575e-a28b-4464-9146-f20a30f08dd7"
+        }
+      ],
+      "id": "d888beb1-b6a9-4102-ac53-e633a6350259"
+    },
+    {
+      "name": "Designation Management",
+      "description": "Manage job designations/titles in the company with CRUD operations and view employee counts per designation.",
+      "uri": "/company/designations",
+      "blocks": [
+        {
+          "name": "Designations List",
+          "description": "Table with designation name, description, employee count, status, and action buttons.",
+          "id": "a5774366-9f03-45a6-ab59-decadc9565c7"
+        },
+        {
+          "name": "Create Designation Button",
+          "description": "Button to open designation creation form.",
+          "id": "a3078267-80d4-45f5-8520-48379ad4af4e"
+        },
+        {
+          "name": "Designation Form",
+          "description": "Form with designation name, description, and active/inactive toggle.",
+          "id": "5f895cc1-e2fd-42b3-82f9-503c2442eb51"
+        }
+      ],
+      "id": "cdf88e05-17c0-4357-b05b-2193a82062f1"
+    },
+    {
+      "name": "Attendance Management",
+      "description": "Daily attendance marking, monthly attendance view, and attendance reports. Supports multiple status types and manual entry with approval workflow.",
+      "uri": "/company/attendance",
+      "blocks": [
+        {
+          "name": "Date Selector",
+          "description": "Calendar/date picker to select attendance date or month view. Quick buttons for today, this week, this month.",
+          "id": "1c8ffc2a-4926-4b51-b49c-69ef31345446"
+        },
+        {
+          "name": "Attendance Marking",
+          "description": "Table with employee list and status dropdowns (present, absent, half-day, paid leave, unpaid leave, holiday, week off). Bulk mark options and save button.",
+          "id": "ade2c259-38a7-4ed8-bae5-1d8c4c18ba08"
+        },
+        {
+          "name": "Attendance Summary",
+          "description": "Monthly summary showing total present, absent, half-days, leaves, holidays for each employee with percentages.",
+          "id": "1323eee1-a401-410b-97b0-f899b85ba33d"
+        },
+        {
+          "name": "Attendance Import",
+          "description": "CSV/Excel import option for bulk attendance upload with validation and error handling.",
+          "id": "6d2cb473-0ab6-4589-94ca-ae3f41fc8448"
+        },
+        {
+          "name": "Attendance Report",
+          "description": "Detailed attendance report by employee or month with export to PDF/Excel.",
+          "id": "62004f7f-1ce2-4ac4-b1c0-f25ef8239278"
+        }
+      ],
+      "id": "abd113d7-296e-4b9f-b333-5eb851b96534"
+    },
+    {
+      "name": "Leave Management",
+      "description": "Complete leave management system with leave types, balances, application, approval, and leave ledger tracking.",
+      "uri": "/company/leaves",
+      "blocks": [
+        {
+          "name": "Leave Types",
+          "description": "Tab showing configured leave types (paid, unpaid, sick, casual, etc.) with counts and policy details.",
+          "id": "cd17361a-7e3e-47a9-92b6-dd31bf6b74ba"
+        },
+        {
+          "name": "Leave Balances",
+          "description": "Table showing each employee's leave balance by type with used, available, and carryover counts.",
+          "id": "119a558b-5e0a-410c-938d-f8a193cb50ee"
+        },
+        {
+          "name": "Leave Requests",
+          "description": "List of pending, approved, and rejected leave requests with employee name, dates, type, and action buttons for approve/reject.",
+          "id": "88eed089-b466-4286-acf3-9ae6c84001f8"
+        },
+        {
+          "name": "Apply Leave Button",
+          "description": "Button for employees to apply for leave (visible on employee portal).",
+          "id": "f86321f8-347c-4fa7-b405-c1dbbd2a2aae"
+        },
+        {
+          "name": "Leave Ledger",
+          "description": "Historical record of all leave transactions with dates, types, approver, and balance changes.",
+          "id": "f769fbb1-2d10-4ddf-9eb9-681b7425d573"
+        },
+        {
+          "name": "Leave Policy",
+          "description": "Company leave policy settings including free leave count, deduction rules, and custom policies.",
+          "id": "bdc068cc-3f9e-4cfc-923b-3d45aa7c1dbb"
+        }
+      ],
+      "id": "5dc275b1-5a38-4b6f-8e00-5e27a44e83ee"
+    },
+    {
+      "name": "Salary Structure Management",
+      "description": "Define and manage salary templates, earnings heads, deductions heads, and assign to employees with revision history support.",
+      "uri": "/company/salary-structures",
+      "blocks": [
+        {
+          "name": "Salary Templates",
+          "description": "List of salary structure templates with components breakdown and action buttons.",
+          "id": "23e3c1db-7361-4e19-ace1-016101ebb446"
+        },
+        {
+          "name": "Create Template Button",
+          "description": "Button to create new salary structure template.",
+          "id": "bc358ff3-1fb5-4a5d-bbd6-7e0c0f6a46a2"
+        },
+        {
+          "name": "Salary Template Form",
+          "description": "Form to define salary structure with earnings heads (basic, HRA, allowances, bonus, incentives) and deductions heads (PF, ESI, TDS, PT, loans, advances) with amounts or percentages.",
+          "id": "cfcd21ac-5e04-40a3-8892-7cb590d54e98"
+        },
+        {
+          "name": "Employee Salary Assignment",
+          "description": "Assign salary structure to employees with effective date and revision tracking.",
+          "id": "ffccc6f9-ea34-4acb-9229-e9ab923187f9"
+        },
+        {
+          "name": "Salary Revision History",
+          "description": "Historical record of salary structure changes per employee with effective dates.",
+          "id": "fdd101eb-375f-44f4-bf5a-16042a3fa087"
+        }
+      ],
+      "id": "771d4e7f-943a-44dd-a7a3-8a29de2dd751"
+    },
+    {
+      "name": "Payroll Processing",
+      "description": "Complete payroll processing engine with monthly payroll runs, preview, approval, finalization, and lock/unlock functionality. Supports dynamic per-day calculations and leave deductions.",
+      "uri": "/company/payroll",
+      "blocks": [
+        {
+          "name": "Payroll Month Selector",
+          "description": "Month/year picker to select payroll period. Shows current payroll status and last processed date.",
+          "id": "52b9e137-9f27-4c45-b59f-96eeacf34835"
+        },
+        {
+          "name": "Payroll Status",
+          "description": "Current status display: draft, processing, finalized, locked. Shows employee count, processed count, pending count.",
+          "id": "6e8d167b-8736-4b75-93d2-6e6ba87a0256"
+        },
+        {
+          "name": "Payroll Preview",
+          "description": "Table showing all employees with calculated salary breakdown: gross, deductions, net, leave deductions, final amount. Allows review before finalization.",
+          "id": "ef9af084-bca7-41c1-9ee2-70d6d0844eb4"
+        },
+        {
+          "name": "Run Payroll Button",
+          "description": "Button to initiate payroll calculation for selected month.",
+          "id": "1bfa0a06-fc14-44f0-8fa2-3081a067fd72"
+        },
+        {
+          "name": "Approve Payroll Button",
+          "description": "Button to approve finalized payroll with authorization.",
+          "id": "491c63a8-be57-4ae6-86fb-ca319eb09478"
+        },
+        {
+          "name": "Finalize Payroll Button",
+          "description": "Button to lock and finalize payroll month.",
+          "id": "3f138d7d-91bf-4a15-afdd-fbabc69935d6"
+        },
+        {
+          "name": "Payroll History",
+          "description": "List of processed payroll months with status, total amount, processed date, and action buttons to view/reopen.",
+          "id": "d371277e-1d87-40aa-b613-e5180b29b6c7"
+        }
+      ],
+      "id": "8f33dad6-a4ac-40fa-848a-a57f093fc4b6"
+    },
+    {
+      "name": "Payslips",
+      "description": "Generate, view, and manage payslips with PDF export, company branding, and employee self-service access.",
+      "uri": "/company/payslips",
+      "blocks": [
+        {
+          "name": "Payslips Filters",
+          "description": "Filters for month, year, employee, and status with search functionality.",
+          "id": "4758573f-9dbd-4623-a6d4-0da5e5aaba3b"
+        },
+        {
+          "name": "Payslips List",
+          "description": "Table showing employee name, month, gross salary, deductions, net salary, status, and action buttons (view, download PDF, email).",
+          "id": "f17b77ce-ede4-4612-8769-2d49ab702165"
+        },
+        {
+          "name": "Payslip View",
+          "description": "Detailed payslip display with company branding, employee details, earnings breakdown, deductions breakdown, net amount, and PDF download button.",
+          "id": "7899171e-8d4b-4cf6-87f1-ddb1a65aa997"
+        },
+        {
+          "name": "Generate Payslips Button",
+          "description": "Button to generate payslips for selected payroll month.",
+          "id": "7013bb9c-f684-494e-aadd-598b8465d84d"
+        }
+      ],
+      "id": "f3934fb9-e167-4165-89d8-87204b80caec"
+    },
+    {
+      "name": "Contact Management",
+      "description": "Comprehensive contact management system for company contacts with multiple contact types, communication history, and reminders.",
+      "uri": "/company/contacts",
+      "blocks": [
+        {
+          "name": "Contacts Header",
+          "description": "Title, search bar, filter by contact type, and create contact button.",
+          "id": "c221082d-947a-4404-88fd-b493609162ef"
+        },
+        {
+          "name": "Contacts List",
+          "description": "Table with contact name, type, company, designation, email, phone, status, and action buttons.",
+          "id": "ac510036-47fa-457e-8117-487d421036a8"
+        },
+        {
+          "name": "Create Contact Button",
+          "description": "Button to open contact creation form.",
+          "id": "5a72fe33-d889-4d6f-aaa2-7764f5d8fed4"
+        },
+        {
+          "name": "Contact Form",
+          "description": "Form with name, company, designation, department, email, phone, alternate phone, WhatsApp, address, city, state, contact type (Primary, Billing, HR, Finance, Technical, Support, Decision Maker), preferred communication method, notes, and active/inactive toggle.",
+          "id": "5a5a67eb-6090-4dca-b072-ab014d0f0779"
+        },
+        {
+          "name": "Contact Profile",
+          "description": "Detailed contact view with all information, communication history, linked invoices/subscriptions, reminders, and notes.",
+          "id": "71b626b5-6cf0-448a-8f40-a74d505a5bc6"
+        },
+        {
+          "name": "Contact Notes",
+          "description": "Section to add/view notes about the contact with timestamps.",
+          "id": "edc2c814-12da-4745-b9ff-39ffb34eba20"
+        },
+        {
+          "name": "Contact Reminders",
+          "description": "Set and manage reminders for follow-ups with the contact.",
+          "id": "4f57a7d3-d574-4ae4-b29e-0788a35697b9"
+        }
+      ],
+      "id": "8f9552cc-5b9a-4432-afa8-24695200d73f"
+    },
+    {
+      "name": "Billing & Subscriptions",
+      "description": "Company billing dashboard showing current subscription, plan details, renewal information, and billing history.",
+      "uri": "/company/billing",
+      "blocks": [
+        {
+          "name": "Current Plan Card",
+          "description": "Display current subscription plan name, pricing, billing cycle, renewal date, employee limit, and features list.",
+          "id": "d993775d-2e73-43b2-999c-88e7a8794871"
+        },
+        {
+          "name": "Upgrade Plan Button",
+          "description": "Button to upgrade to higher plan or change billing cycle.",
+          "id": "55ae0d46-0ffa-42c9-8d0a-f3896d7828e8"
+        },
+        {
+          "name": "Renewal Information",
+          "description": "Display next renewal date, amount, and days until renewal.",
+          "id": "cbb2a614-f690-4251-92c5-723fed979720"
+        },
+        {
+          "name": "Usage Information",
+          "description": "Show current employee count vs plan limit with usage percentage.",
+          "id": "9da157ec-e4d8-44d3-9c35-201618c8f3d9"
+        }
+      ],
+      "id": "8d225f03-9830-4460-9af7-60f2b852df9e"
+    },
+    {
+      "name": "Invoices",
+      "description": "View and manage company invoices for subscription billing with status tracking, PDF download, and payment integration.",
+      "uri": "/company/invoices",
+      "blocks": [
+        {
+          "name": "Invoices Filters",
+          "description": "Filter by status (draft, unpaid, paid, overdue, cancelled), date range, and amount with search.",
+          "id": "26e897ed-b075-4b17-a74c-ee0f927c1855"
+        },
+        {
+          "name": "Invoices List",
+          "description": "Table with invoice number, date, amount, status, due date, and action buttons (view, download PDF, pay).",
+          "id": "29158d25-d5b5-4b43-b5ba-bcb0f1399db8"
+        },
+        {
+          "name": "Invoice View",
+          "description": "Detailed invoice with company details, billing details, line items, subtotal, tax, total, payment status, and download/pay buttons.",
+          "id": "b2d337f8-c83c-4ac7-b348-48d78dd8f734"
+        },
+        {
+          "name": "Pay Invoice Button",
+          "description": "Button to initiate Razorpay payment for unpaid invoice.",
+          "id": "8f9cd8d3-3d59-445f-b963-c252033a9101"
+        }
+      ],
+      "id": "e64cdff8-fbe6-4b28-821b-dad45a40d537"
+    },
+    {
+      "name": "Payments & Transactions",
+      "description": "Payment history, transaction tracking, failed payment handling, and payment retry functionality with Razorpay integration.",
+      "uri": "/company/payments",
+      "blocks": [
+        {
+          "name": "Payments Filters",
+          "description": "Filter by status (success, failed, pending, refunded), date range, amount, and type (invoice, subscription).",
+          "id": "fcae0c02-355d-4b14-8d7b-52927e7d528d"
+        },
+        {
+          "name": "Payments List",
+          "description": "Table with date, amount, type, status, Razorpay order ID, payment ID, and action buttons.",
+          "id": "01308373-3838-4025-81b7-26748c9242f7"
+        },
+        {
+          "name": "Failed Payments",
+          "description": "Section showing failed payments with retry button and failure reason.",
+          "id": "23d25f4c-02e7-4c34-8d8f-f85dd7c697cb"
+        },
+        {
+          "name": "Payment Details",
+          "description": "Detailed view of payment with Razorpay metadata, signature verification status, and linked invoice/subscription.",
+          "id": "0d25a1e3-ae4a-4e2e-a7e6-f252d6bb7685"
+        }
+      ],
+      "id": "5cac165e-290e-4d0a-863a-e2dd5e540516"
+    },
+    {
+      "name": "Salary Payout Tracking",
+      "description": "Track salary payouts to employees with batch status, individual payout tracking, bank transfer dates, and failed payout handling.",
+      "uri": "/company/payouts",
+      "blocks": [
+        {
+          "name": "Payout Batches",
+          "description": "List of payroll batches with status, total amount, employee count, payout date, and action buttons.",
+          "id": "5c1e89b5-6395-485e-be41-78ecb1ecaf49"
+        },
+        {
+          "name": "Batch Payout Details",
+          "description": "Table showing each employee's payout status, amount, reference number, bank transfer date, and status (pending, completed, failed).",
+          "id": "fc933578-ee5a-492b-a6c3-78827a8c1a97"
+        },
+        {
+          "name": "Mark Paid Button",
+          "description": "Option to manually mark individual payouts as paid with reference number entry.",
+          "id": "1b87067d-d45b-4759-b6b9-b3419e1ffc37"
+        },
+        {
+          "name": "Failed Payout Handling",
+          "description": "Section for failed payouts with retry options and failure reason display.",
+          "id": "3001ed18-90cb-4e47-8c3f-b2a42cc903d9"
+        },
+        {
+          "name": "Payout Report",
+          "description": "Downloadable payout report with employee details, amounts, and status.",
+          "id": "0a9e2f55-74e3-477e-b78b-757c739e8f47"
+        }
+      ],
+      "id": "4b77352a-e644-4166-aa2c-7932f3da055e"
+    },
+    {
+      "name": "Reports & Analytics",
+      "description": "Comprehensive reporting dashboard with multiple report types, charts, and export functionality for payroll, attendance, leave, and billing data.",
+      "uri": "/company/reports",
+      "blocks": [
+        {
+          "name": "Report Type Tabs",
+          "description": "Tabs for different report types: Payroll Summary, Employee, Attendance, Leave, Payslip, Salary Register, Billing, Subscription, Payment, Payout, Tax/Compliance.",
+          "id": "07e54726-0e62-448a-827d-3c4dbd7d0373"
+        },
+        {
+          "name": "Report Filters",
+          "description": "Date range, employee, department, designation, and other relevant filters for each report type.",
+          "id": "283955f8-1411-431e-8e74-0a83ea46fec9"
+        },
+        {
+          "name": "Report Data Table",
+          "description": "Detailed report data with sortable columns and pagination.",
+          "id": "78efc06b-43f6-4515-8191-da13d2006429"
+        },
+        {
+          "name": "Report Charts",
+          "description": "Visual representations of report data with line charts, bar charts, and pie charts.",
+          "id": "5b1c0400-9e5b-46bc-8519-89de5d3758a7"
+        },
+        {
+          "name": "Export Button",
+          "description": "Export report to PDF or Excel format.",
+          "id": "521fd769-64c4-45a2-af8d-bfe5c5974f35"
+        }
+      ],
+      "id": "2bc2b8ab-2949-48db-8df2-5e50250a44f6"
+    },
+    {
+      "name": "User Management",
+      "description": "Manage company users with role assignment, permission management, and user activation/deactivation.",
+      "uri": "/company/users",
+      "blocks": [
+        {
+          "name": "Users List",
+          "description": "Table with user name, email, role, status, last login, and action buttons (edit, reset password, deactivate).",
+          "id": "8f2db6b3-1a00-435c-9da0-8a116f69571c"
+        },
+        {
+          "name": "Create User Button",
+          "description": "Button to invite new user with email.",
+          "id": "589afb79-d8e3-4e0f-8293-26ab351bd69d"
+        },
+        {
+          "name": "User Form",
+          "description": "Form with name, email, phone, role selection, permission checkboxes, and active/inactive toggle.",
+          "id": "ead89e08-6d64-4fbe-8235-16ab90f5fa47"
+        },
+        {
+          "name": "Permissions Assignment",
+          "description": "Granular permission checkboxes for: manage_employees, manage_attendance, manage_leaves, run_payroll, approve_payroll, view_reports, manage_contacts, manage_billing, manage_subscriptions, manage_payments, manage_company_settings, manage_users, access_audit_logs.",
+          "id": "e3deede4-415f-45b1-95e5-08b3ed66822a"
+        }
+      ],
+      "id": "1889f681-2a92-4054-b196-18f61dddddeb"
+    },
+    {
+      "name": "Company Settings",
+      "description": "Company-level settings including company details, payroll policy, leave policy, attendance policy, bank details, payslip branding, and tax settings.",
+      "uri": "/company/settings",
+      "blocks": [
+        {
+          "name": "Settings Tabs",
+          "description": "Tabs for: Company Details, Payroll Policy, Leave Policy, Attendance Policy, Bank Details, Payslip Branding, Tax Settings, Razorpay Config.",
+          "id": "7b11fb2a-cee5-4e08-974d-269a9d088f2b"
+        },
+        {
+          "name": "Company Details Tab",
+          "description": "Edit company name, legal name, logo, address, city, state, country, pincode, PAN, TAN, GST, email, support email, phone, website, timezone.",
+          "id": "41481d05-51ef-4939-83b5-478d7ef92846"
+        },
+        {
+          "name": "Payroll Policy Tab",
+          "description": "Configure salary cycle, salary cut rules, free leave count, leave deduction logic, payroll defaults.",
+          "id": "db73dce7-156f-4e84-83b2-824e304cf840"
+        },
+        {
+          "name": "Leave Policy Tab",
+          "description": "Configure leave types, balances, paid/unpaid settings, monthly leave rules, custom leave policies.",
+          "id": "3da8976a-548f-4eca-9bfa-d81299be43f1"
+        },
+        {
+          "name": "Attendance Policy Tab",
+          "description": "Configure attendance rules, status types, approval workflows.",
+          "id": "2f3516e1-a5ef-4d2a-b336-b57593aad04d"
+        },
+        {
+          "name": "Bank Details Tab",
+          "description": "Company bank account details for salary payouts.",
+          "id": "b83edbbe-747c-4563-b52a-a64cb72648f1"
+        },
+        {
+          "name": "Payslip Branding Tab",
+          "description": "Customize payslip layout, logo, colors, footer text, and company branding.",
+          "id": "7e89581a-4f49-475e-a5d8-87df77260c79"
+        },
+        {
+          "name": "Tax Settings Tab",
+          "description": "Configure PF, ESI, TDS, PT settings with employer/employee contributions.",
+          "id": "5dd5bf22-b54c-447a-8a7e-ef3bea505b02"
+        },
+        {
+          "name": "Razorpay Configuration Tab",
+          "description": "Razorpay API keys (test/live mode), webhook configuration, and payment settings.",
+          "id": "ec4e884b-2cc8-4959-8aee-19e15190e70d"
+        }
+      ],
+      "id": "12a78e0b-9966-4c4c-ae30-182e2cd6a21f"
+    },
+    {
+      "name": "Audit Logs",
+      "description": "Complete audit trail of all system activities with user, action, timestamp, and affected entity tracking.",
+      "uri": "/company/audit-logs",
+      "blocks": [
+        {
+          "name": "Audit Filters",
+          "description": "Filter by user, action type, entity type, date range with search functionality.",
+          "id": "67ce7f20-ed60-4bf2-a6a8-d90df9824dcd"
+        },
+        {
+          "name": "Audit Log List",
+          "description": "Table with timestamp, user name, action, entity type, entity details, and changes made.",
+          "id": "c5a7dff9-f42a-475c-befb-eeb895461676"
+        },
+        {
+          "name": "Audit Details",
+          "description": "Detailed view of audit log entry with before/after values and full context.",
+          "id": "adc0b671-f155-486b-9025-5e5a2985afa6"
+        }
+      ],
+      "id": "e74cc2fd-5aa1-475c-b02e-d9dd4d639d76"
+    },
+    {
+      "name": "Notifications",
+      "description": "In-app notification center with notification history, read/unread status, and notification preferences.",
+      "uri": "/company/notifications",
+      "blocks": [
+        {
+          "name": "Notifications List",
+          "description": "List of notifications with type, message, timestamp, and read status. Filter by type and read status.",
+          "id": "7e6bfd3d-62ae-40b2-95bd-3c515e67244b"
+        },
+        {
+          "name": "Mark as Read",
+          "description": "Option to mark notifications as read individually or in bulk.",
+          "id": "9391aafa-67ba-466f-96fd-3aed4d848502"
+        },
+        {
+          "name": "Notification Preferences",
+          "description": "Settings to enable/disable notification types: payroll processed, leave approved, invoice generated, payment notifications, renewal reminders, payout notifications.",
+          "id": "809c1d76-fa71-4529-a8f3-c55575c67a95"
+        }
+      ],
+      "id": "5eaad3c5-6185-4913-83f9-a8dbd786ba68"
+    },
+    {
+      "name": "User Profile",
+      "description": "User profile page with personal details, avatar, password change, and role/company information.",
+      "uri": "/profile",
+      "blocks": [
+        {
+          "name": "Avatar Section",
+          "description": "Display and upload user avatar/profile picture.",
+          "id": "ade1c2fd-c892-47ba-aa3a-04d1d8fb6ce2"
+        },
+        {
+          "name": "Profile Details",
+          "description": "Display user name, email, phone, role, company, and edit button.",
+          "id": "15c3d742-b988-4586-9c88-dd3492010432"
+        },
+        {
+          "name": "Edit Profile Form",
+          "description": "Form to edit name, email, phone with save button.",
+          "id": "ab26fa62-1638-4e85-bdf4-69ba550083ed"
+        },
+        {
+          "name": "Password Change",
+          "description": "Section to change password with current password, new password, and confirm password fields.",
+          "id": "f8ec3262-27d7-4aa8-83e5-38b5cb544e94"
+        }
+      ],
+      "id": "430d3e2f-2204-4b34-823c-1a458dea11d1"
+    },
+    {
+      "name": "Employee Dashboard",
+      "description": "Employee self-service portal dashboard showing attendance, leave balance, latest payslip, payroll status, and notifications.",
+      "uri": "/employee/dashboard",
+      "blocks": [
+        {
+          "name": "Welcome Message",
+          "description": "Personalized greeting with employee name and current date.",
+          "id": "5b1c5a92-58fc-434b-b3bb-07a2be75b379"
+        },
+        {
+          "name": "Employee KPI Cards",
+          "description": "Cards showing attendance percentage, leave balance, latest payslip, and payroll status.",
+          "id": "733017a3-2956-4925-ae55-73e74e9a1140"
+        },
+        {
+          "name": "Attendance Summary",
+          "description": "Current month attendance with present, absent, half-day, and leave counts.",
+          "id": "f8c36d6a-bf8d-46cf-864e-eb58cb42c399"
+        },
+        {
+          "name": "Leave Balance",
+          "description": "Leave balance by type with used and available counts.",
+          "id": "ed284dff-7e10-4d11-9b73-ce3b14e6428e"
+        },
+        {
+          "name": "Latest Payslip",
+          "description": "Quick view of latest payslip with gross, deductions, and net salary with download button.",
+          "id": "ec4a47de-5e84-4064-b86c-b8832239e3ea"
+        },
+        {
+          "name": "Recent Notifications",
+          "description": "Recent notifications related to payroll, leaves, and company notices.",
+          "id": "0e3dda75-2115-4e9b-81b6-5ea49cca4933"
+        }
+      ],
+      "id": "fef320b9-a496-4dc1-8a4c-6a34ec6c7473"
+    },
+    {
+      "name": "Employee Attendance View",
+      "description": "Employee view of their own attendance records with monthly summary and detailed daily breakdown.",
+      "uri": "/employee/attendance",
+      "blocks": [
+        {
+          "name": "Month Selector",
+          "description": "Month/year picker to view attendance for different months.",
+          "id": "bffdf664-5047-449f-b6bd-c6e3b85b972c"
+        },
+        {
+          "name": "Attendance Summary Card",
+          "description": "Card showing total present, absent, half-days, leaves, and attendance percentage.",
+          "id": "7283d99d-19f4-4a3c-bdf0-92b9a1201fda"
+        },
+        {
+          "name": "Attendance Calendar",
+          "description": "Calendar view showing each day's attendance status with color coding.",
+          "id": "2939ce7e-36d0-47c4-857d-a344354071b0"
+        },
+        {
+          "name": "Attendance List",
+          "description": "Detailed list of daily attendance with date, status, and remarks.",
+          "id": "6838bc1c-2328-43eb-866a-3e2efde23030"
+        }
+      ],
+      "id": "5a28eaf9-503f-4e50-9edb-6def89074530"
+    },
+    {
+      "name": "Employee Leaves",
+      "description": "Employee leave management with balance view, apply leave, and leave history.",
+      "uri": "/employee/leaves",
+      "blocks": [
+        {
+          "name": "Leave Balance Cards",
+          "description": "Cards showing balance for each leave type with used and available counts.",
+          "id": "044dbb31-198d-4235-a355-ed3738582344"
+        },
+        {
+          "name": "Apply Leave Button",
+          "description": "Button to open leave application form.",
+          "id": "3b83aafb-ff89-4a40-851a-319b555d59a5"
+        },
+        {
+          "name": "Apply Leave Form",
+          "description": "Form with leave type selection, from date, to date, reason, and submit button.",
+          "id": "0ede3a46-cff0-4465-af14-7c9ea6324601"
+        },
+        {
+          "name": "Leave Requests",
+          "description": "Table showing pending, approved, and rejected leave requests with dates and status.",
+          "id": "fb5f58f7-2000-4e77-8041-d244d7c4f6c0"
+        },
+        {
+          "name": "Leave History",
+          "description": "Historical record of all leaves taken with dates, type, and approver.",
+          "id": "b924496b-0919-4dc6-a01a-482f8cc3361d"
+        }
+      ],
+      "id": "47b6371b-aab3-43bd-b512-f9fb380d16bf"
+    },
+    {
+      "name": "Employee Payslips",
+      "description": "Employee self-service payslip view with download, email, and detailed breakdown of earnings and deductions.",
+      "uri": "/employee/payslips",
+      "blocks": [
+        {
+          "name": "Month Selector",
+          "description": "Month/year picker to view payslips for different months.",
+          "id": "827bbf5a-9af6-43a5-bccd-0c7477f4e6a3"
+        },
+        {
+          "name": "Payslips List",
+          "description": "List of payslips with month, gross, deductions, net, and action buttons (view, download PDF).",
+          "id": "786bd325-7326-429a-9a33-ff1c671fb312"
+        },
+        {
+          "name": "Payslip View",
+          "description": "Detailed payslip with company branding, employee details, earnings breakdown, deductions breakdown, net amount, and PDF download button.",
+          "id": "b3b133f1-2e38-4f68-b862-0f20a426eff0"
+        },
+        {
+          "name": "Download PDF Button",
+          "description": "Button to download payslip as PDF.",
+          "id": "5d30ad8c-2acf-47b9-880e-b2488b9bff52"
+        }
+      ],
+      "id": "ad879332-460b-445e-b6da-74a4974cf133"
+    },
+    {
+      "name": "Company Notices",
+      "description": "Company announcements and notices visible to employees with read status tracking.",
+      "uri": "/employee/notices",
+      "blocks": [
+        {
+          "name": "Notices List",
+          "description": "List of company notices with title, date, and read status indicator.",
+          "id": "552bdd07-9e14-4bcc-903e-873b30b6c213"
+        },
+        {
+          "name": "Notice View",
+          "description": "Detailed notice view with title, date, content, and attachments if any.",
+          "id": "763ba0de-e384-458c-a7f8-f31fe920af4c"
+        }
+      ],
+      "id": "7a933f56-2812-4335-acdd-845b5058d1e6"
+    },
+    {
+      "name": "Employee Settings",
+      "description": "Employee personal settings including password change and notification preferences.",
+      "uri": "/employee/settings",
+      "blocks": [
+        {
+          "name": "Password Change",
+          "description": "Section to change password with current password, new password, and confirm password fields.",
+          "id": "bf712ded-3ca9-41cf-9156-d0d278e57d3b"
+        },
+        {
+          "name": "Notification Preferences",
+          "description": "Toggle settings for different notification types.",
+          "id": "11be4c3a-6ebe-4d3c-ad16-a5a46731039c"
+        }
+      ],
+      "id": "b5b8a75a-f183-407a-a1e9-ab6855bae9e2"
+    },
+    {
+      "name": "Forgot Password",
+      "description": "Password recovery page with email verification and reset token handling.",
+      "uri": "/forgot-password",
+      "blocks": [
+        {
+          "name": "Forgot Password Form",
+          "description": "Email input field with submit button to request password reset link.",
+          "id": "0d04576f-5819-4e5d-936d-b745365e0719"
+        },
+        {
+          "name": "Success Message",
+          "description": "Confirmation message after email submission with instruction to check email.",
+          "id": "3badee8d-574b-4478-9a19-e0427550e2ec"
+        }
+      ],
+      "id": "1b6d01a7-79d8-46d4-b56c-c63eed56395a"
+    },
+    {
+      "name": "Reset Password",
+      "description": "Password reset page with token validation, new password input, and confirmation.",
+      "uri": "/reset-password/:token",
+      "blocks": [
+        {
+          "name": "Reset Password Form",
+          "description": "New password field with strength indicator, confirm password field, and submit button.",
+          "id": "db1e598f-6567-4d4d-a2b8-babc0f43c6f0"
+        },
+        {
+          "name": "Success Message",
+          "description": "Confirmation message after password reset with login link.",
+          "id": "f00c2a44-a948-49c3-8e8d-c47a1897ba7a"
+        }
+      ],
+      "id": "72c1148c-831f-44f9-8ccb-5e20c2d97f98"
+    }
+  ],
+  "features": [
+    {
+      "name": "Multi-Tenant Architecture",
+      "description": "Complete multi-tenant SaaS platform with company-based data isolation. Each company has isolated data, separate user management, and independent configurations. Super Admin can manage multiple companies with full control.",
+      "id": "5dc5c6e8-92cf-4164-bcca-e1938dea836a"
+    },
+    {
+      "name": "Role-Based Access Control",
+      "description": "Granular role-based access control with predefined roles (Super Admin, Company Admin, HR Manager, Payroll Officer, Accountant, Support Agent, Finance Manager, Employee) and customizable permission system. Permissions include manage_employees, manage_attendance, manage_leaves, run_payroll, approve_payroll, view_reports, manage_contacts, manage_billing, manage_subscriptions, manage_payments, manage_company_settings, manage_users, access_audit_logs.",
+      "id": "d4a3e673-b594-405a-9495-65e15bca8acc"
+    },
+    {
+      "name": "Employee Management System",
+      "description": "Complete employee lifecycle management with employee profiles, employment details, salary setup, bank details, tax IDs, documents, and status tracking. Support for employee code, joining date, department, designation, reporting manager, work location, work type, and employment type.",
+      "id": "055ea75e-147c-4b4c-9ca5-c9a40c52da26"
+    },
+    {
+      "name": "Advanced Payroll Processing Engine",
+      "description": "Robust payroll processing with monthly payroll runs, dynamic per-day salary calculations based on days in month, leave deduction logic, configurable free leave count, gross salary calculation with earnings (basic, HRA, allowances, bonus, incentives) and deductions (PF, ESI, TDS, PT). Includes payroll preview, approval workflow, finalization, and lock/unlock with permission control.",
+      "id": "6fc78455-2db7-434d-9b9b-b99e5c69f4b7"
+    },
+    {
+      "name": "Attendance & Leave Tracking",
+      "description": "Comprehensive attendance management with daily marking, multiple status types (present, absent, half-day, paid leave, unpaid leave, holiday, week off), monthly summaries, manual entry, CSV/Excel import, and attendance reports. Integrated leave management with leave types, balances, application, approval workflow, leave ledger, and leave history.",
+      "id": "decd06e4-f0ce-430c-b1aa-2c6430b681bd"
+    },
+    {
+      "name": "Payslip Generation & Management",
+      "description": "Automated payslip generation with company branding, detailed earnings and deductions breakdown, employee self-service view, PDF export, monthly archive, and email-ready structure. Preserves all existing payslip functionality while extending with advanced features.",
+      "id": "bbb159f9-2bc4-427d-856b-8ce4a0deaf91"
+    },
+    {
+      "name": "Salary Structure Management",
+      "description": "Flexible salary structure templates with configurable earnings heads (basic, HRA, allowances, bonus, incentives) and deductions heads (PF, ESI, TDS, PT, loans, advances). Support for employee salary assignment, revision history, and effective date tracking.",
+      "id": "21d14047-1556-43c2-8b02-d92916f285d4"
+    },
+    {
+      "name": "India Compliance-Ready Payroll",
+      "description": "Configurable compliance structure for Indian payroll including PF settings, ESI settings, TDS settings, Professional Tax settings with employer/employee contributions. Supports monthly and annual tax summaries, compliance reports, and configurable formulas so companies can adjust rules per regulations.",
+      "id": "6f8a8ef8-32c3-4008-b4e7-34aa694128dd"
+    },
+    {
+      "name": "Contact Management System",
+      "description": "Complete contact module with contact profiles, multiple contact types (Primary, Billing, HR, Finance, Technical, Support, Decision Maker), detailed contact fields, notes, reminders, communication history, and linking with invoices, subscriptions, and payment reminders.",
+      "id": "33acb44f-f0d6-495b-9ecc-8396da7e0a02"
+    },
+    {
+      "name": "Subscription Billing System",
+      "description": "Full SaaS billing module with plans management, monthly and yearly billing cycles, setup fees, feature lists, employee count limits, trial period support, and subscription status tracking (active, cancelled, expired, past_due). Support for plan upgrade/downgrade and renewal tracking.",
+      "id": "cb6f3c24-aafb-498d-9826-35c3fda7e5c1"
+    },
+    {
+      "name": "Invoice Generation & Management",
+      "description": "Automated invoice generation on plan purchase and renewal with invoice number generation, PDF export, company billing details, tax calculation, and invoice status tracking (draft, unpaid, paid, overdue, cancelled). Includes invoice history and downloadable PDFs linked with Razorpay payments.",
+      "id": "85a2f5ed-1b78-4544-a50f-6b33b2ae086d"
+    },
+    {
+      "name": "Razorpay Payment Integration",
+      "description": "Complete Razorpay integration for SaaS billing with order creation, hosted checkout, payment success/failure callbacks, payment verification, webhook handling with signature verification, payment capture, and status updates. Supports one-time purchases and recurring subscription billing with separate test/live mode settings.",
+      "id": "1394285e-d191-456c-ae2a-b24910a397f5"
+    },
+    {
+      "name": "Payment Tracking & Management",
+      "description": "Comprehensive payment module with transaction history, payment receipts, filter by date/status/company, failed/retried payments, payment logs, webhook logs, and Razorpay metadata storage (payment IDs, order IDs, signatures, statuses).",
+      "id": "cd47023e-e090-44a1-a2a4-5be9574ff369"
+    },
+    {
+      "name": "Salary Payout Tracking",
+      "description": "Salary payout system with payroll batch payout status, employee-wise payout tracking, manual mark paid option, payout reference numbers, bank transfer dates, failed payout handling, and payout reports. Designed for future automated payout integration.",
+      "id": "ba0efa14-30d6-42a0-ad82-ed4ab11be2a4"
+    },
+    {
+      "name": "User Management & Permissions",
+      "description": "Complete user lifecycle management with user creation, role assignment, permission management, active/inactive status, password reset, profile management, and user invitations. Preserves existing user management while extending with granular permissions.",
+      "id": "57056769-d483-4fd4-bc3d-2b937a3ed625"
+    },
+    {
+      "name": "Reports & Analytics Dashboard",
+      "description": "Comprehensive reporting with payroll summary, employee, attendance, leave, payslip, salary register, billing, subscription, payment, failed payment, invoice, and payout reports. Includes charts, KPIs, and export to PDF/Excel.",
+      "id": "05932af0-82f6-4ba6-9ac1-2af2d2bd4cda"
+    },
+    {
+      "name": "Audit Logging & Compliance",
+      "description": "Complete audit trail tracking who created/updated employees, payroll, salary structures, leaves, invoices, subscriptions, payments, and settings. Timestamped activity history with before/after value tracking for sensitive actions.",
+      "id": "f24cfe62-e3f1-4413-ac31-74634a224eac"
+    },
+    {
+      "name": "Notification System",
+      "description": "In-app notification center with email-ready structure for payroll processed, leave approved, invoice generated, payment success/failure, renewal reminders, and payout completion notifications. Includes notification preferences and read status tracking.",
+      "id": "d9059c3e-ef90-4fa3-af68-abb493bc14ce"
+    },
+    {
+      "name": "First-Run Setup & Bootstrap",
+      "description": "Automated first-user bootstrap creating initial super_admin with setup status API. Includes login, logout, current user endpoint, forgot password, reset password, change password, session/token management, and protected routes by role.",
+      "id": "7776b2e7-5f03-4622-8e4a-2d8c03b21eab"
+    },
+    {
+      "name": "Responsive Modern UI",
+      "description": "Beautiful, professional SaaS-style UI with modern cards, tables, forms, responsive layout for desktop/tablet/mobile, dark/light compatibility, reusable components, proper empty states, loading states, and error handling. Built with React 19 and modern styling practices.",
+      "id": "9f0e9b20-7c95-438d-82a1-e78506e65980"
+    },
+    {
+      "name": "Document Management",
+      "description": "Employee document upload/download, company documents, KYC/onboarding documents with categories, secure file storage structure, and document tracking.",
+      "id": "f21617b8-b66d-4211-9682-8775463b33a9"
+    },
+    {
+      "name": "Department & Designation Management",
+      "description": "CRUD operations for departments and designations with department head assignment, employee assignment tracking, and organizational structure management.",
+      "id": "5f61c0aa-f0eb-4495-8fa1-73bc58ea0691"
+    },
+    {
+      "name": "Company/Tenant Management",
+      "description": "Complete company management for SaaS operations including company registration, onboarding, profile management, subscription plan assignment, active/inactive/suspended status, billing history, invoice history, and payment history.",
+      "id": "51a5b893-91ce-4dc6-99a6-98447542509f"
+    },
+    {
+      "name": "Secure Token-Based Authentication",
+      "description": "Secure token-based authentication with Laravel API backend, token generation/validation, company-based access isolation, and email/mobile verification optional structure. Preserves existing token auth while extending security features.",
+      "id": "f3bf7134-bbd7-4c66-8099-41587c942f28"
+    }
+  ],
+  "stylingGuidelines": "Professional SaaS design with clean, modern cards and tables, intuitive sidebar navigation, responsive layout for all devices, consistent color scheme with good contrast, sans-serif typography, rounded corners on UI elements, proper spacing and padding, dark/light mode compatibility, and accessible form designs with clear validation messages.",
+  "technicalDetails": "Frontend: React 19, React Router 7, TypeScript, Vite, CSS Modules or clean scalable styling, Zod and React Hook Form for validation, Axios for API calls, PDF generation libraries for payslips/invoices. Backend: Laravel 12 API, MySQL database, Eloquent ORM, REST API architecture, queue-ready architecture, proper validation/policies/service classes/repositories, secure token-based auth, Razorpay webhook handling, clean migrations/seeders/factories. Preserve all existing PayMaster functions and features - do not remove or break any old functionality. Extend the system into a complete production-grade SaaS platform with all specified modules working together seamlessly."
+}
